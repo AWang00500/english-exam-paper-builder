@@ -11481,10 +11481,983 @@ var require_client = /* @__PURE__ */ __commonJSMin$1(((exports, module) => {
 	checkDCE();
 	module.exports = require_react_dom_client_production();
 }));
+// node_modules/lucide-react/dist/esm/shared/src/utils.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+var toPascalCase = (string) => {
+	const camelCase = toCamelCase(string);
+	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+};
+var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+	return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+}).join(" ").trim();
+var hasA11yProp = (props) => {
+	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
+};
+// node_modules/lucide-react/dist/esm/defaultAttributes.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var defaultAttributes$1 = {
+	xmlns: "http://www.w3.org/2000/svg",
+	width: 24,
+	height: 24,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeWidth: 2,
+	strokeLinecap: "round",
+	strokeLinejoin: "round"
+};
+// node_modules/lucide-react/dist/esm/Icon.js
+var import_react = /* @__PURE__ */ __toESM(require_react());
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => (0, import_react.createElement)("svg", {
+	ref,
+	...defaultAttributes$1,
+	width: size,
+	height: size,
+	stroke: color,
+	strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
+	className: mergeClasses("lucide", className),
+	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
+	...rest
+}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
+// node_modules/lucide-react/dist/esm/createLucideIcon.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var createLucideIcon = (iconName, iconNode) => {
+	const Component = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon, {
+		ref,
+		iconNode,
+		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
+		...props
+	}));
+	Component.displayName = toPascalCase(iconName);
+	return Component;
+};
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowLeftRight = createLucideIcon("arrow-left-right", [
+	["path", {
+		d: "M8 3 4 7l4 4",
+		key: "9rb6wj"
+	}],
+	["path", {
+		d: "M4 7h16",
+		key: "6tx8e3"
+	}],
+	["path", {
+		d: "m16 21 4-4-4-4",
+		key: "siv7j2"
+	}],
+	["path", {
+		d: "M20 17H4",
+		key: "h6l3hr"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowUpDown = createLucideIcon("arrow-up-down", [
+	["path", {
+		d: "m21 16-4 4-4-4",
+		key: "f6ql7i"
+	}],
+	["path", {
+		d: "M17 20V4",
+		key: "1ejh1v"
+	}],
+	["path", {
+		d: "m3 8 4-4 4 4",
+		key: "11wl7u"
+	}],
+	["path", {
+		d: "M7 4v16",
+		key: "1glfcx"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CirclePlus = createLucideIcon("circle-plus", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M8 12h8",
+		key: "1wcyev"
+	}],
+	["path", {
+		d: "M12 8v8",
+		key: "napkw2"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Columns2 = createLucideIcon("columns-2", [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2",
+	key: "afitv7"
+}], ["path", {
+	d: "M12 3v18",
+	key: "108xh3"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Columns3 = createLucideIcon("columns-3", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}],
+	["path", {
+		d: "M9 3v18",
+		key: "fh3hqa"
+	}],
+	["path", {
+		d: "M15 3v18",
+		key: "14nvp0"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Download = createLucideIcon("download", [
+	["path", {
+		d: "M12 15V3",
+		key: "m9g1x1"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
+	}],
+	["path", {
+		d: "m7 10 5 5 5-5",
+		key: "brsn70"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Eraser = createLucideIcon("eraser", [["path", {
+	d: "M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21",
+	key: "g5wo59"
+}], ["path", {
+	d: "m5.082 11.09 8.828 8.828",
+	key: "1wx5vj"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileDown = createLucideIcon("file-down", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M12 18v-6",
+		key: "17g6i2"
+	}],
+	["path", {
+		d: "m9 15 3 3 3-3",
+		key: "1npd3o"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileText = createLucideIcon("file-text", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M10 9H8",
+		key: "b1mrlr"
+	}],
+	["path", {
+		d: "M16 13H8",
+		key: "t4e002"
+	}],
+	["path", {
+		d: "M16 17H8",
+		key: "z1uh3a"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var GripVertical = createLucideIcon("grip-vertical", [
+	["circle", {
+		cx: "9",
+		cy: "12",
+		r: "1",
+		key: "1vctgf"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "5",
+		r: "1",
+		key: "hp0tcf"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "19",
+		r: "1",
+		key: "fkjjf6"
+	}],
+	["circle", {
+		cx: "15",
+		cy: "12",
+		r: "1",
+		key: "1tmaij"
+	}],
+	["circle", {
+		cx: "15",
+		cy: "5",
+		r: "1",
+		key: "19l28e"
+	}],
+	["circle", {
+		cx: "15",
+		cy: "19",
+		r: "1",
+		key: "f4zoj3"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Heading = createLucideIcon("heading", [
+	["path", {
+		d: "M6 12h12",
+		key: "8npq4p"
+	}],
+	["path", {
+		d: "M6 20V4",
+		key: "1w1bmo"
+	}],
+	["path", {
+		d: "M18 20V4",
+		key: "o2hl4u"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LoaderCircle = createLucideIcon("loader-circle", [["path", {
+	d: "M21 12a9 9 0 1 1-6.219-8.56",
+	key: "13zald"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Printer = createLucideIcon("printer", [
+	["path", {
+		d: "M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2",
+		key: "143wyd"
+	}],
+	["path", {
+		d: "M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6",
+		key: "1itne7"
+	}],
+	["rect", {
+		x: "6",
+		y: "14",
+		width: "12",
+		height: "8",
+		rx: "1",
+		key: "1ue0tg"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
+	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+	key: "1357e3"
+}], ["path", {
+	d: "M3 3v5h5",
+	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TextAlignCenter = createLucideIcon("text-align-center", [
+	["path", {
+		d: "M21 5H3",
+		key: "1fi0y6"
+	}],
+	["path", {
+		d: "M17 12H7",
+		key: "16if0g"
+	}],
+	["path", {
+		d: "M19 19H5",
+		key: "vjpgq2"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TextAlignEnd = createLucideIcon("text-align-end", [
+	["path", {
+		d: "M21 5H3",
+		key: "1fi0y6"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M21 19H7",
+		key: "4cu937"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TextAlignStart = createLucideIcon("text-align-start", [
+	["path", {
+		d: "M21 5H3",
+		key: "1fi0y6"
+	}],
+	["path", {
+		d: "M15 12H3",
+		key: "6jk70r"
+	}],
+	["path", {
+		d: "M17 19H3",
+		key: "z6ezky"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Trash2 = createLucideIcon("trash-2", [
+	["path", {
+		d: "M10 11v6",
+		key: "nco0om"
+	}],
+	["path", {
+		d: "M14 11v6",
+		key: "outv1u"
+	}],
+	["path", {
+		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+		key: "miytrc"
+	}],
+	["path", {
+		d: "M3 6h18",
+		key: "d0wm0j"
+	}],
+	["path", {
+		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+		key: "e791ji"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TriangleAlert = createLucideIcon("triangle-alert", [
+	["path", {
+		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+		key: "wmoenq"
+	}],
+	["path", {
+		d: "M12 9v4",
+		key: "juzpu7"
+	}],
+	["path", {
+		d: "M12 17h.01",
+		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var X$1 = createLucideIcon("x", [["path", {
+	d: "M18 6 6 18",
+	key: "1bl5f8"
+}], ["path", {
+	d: "m6 6 12 12",
+	key: "d8bk6v"
+}]]);
+// src/utils/defaultExam.ts
+var import_client = require_client();
+function createId(prefix = "id") {
+	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return `${prefix}_${crypto.randomUUID().slice(0, 8)}`;
+	return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+}
+function createDefaultHeader() {
+	return {
+		title: "英文單字測驗",
+		titleAlign: "center",
+		infoAlign: "center",
+		order: ["title", "info"],
+		infoFields: [
+			{
+				id: "info_class",
+				text: "班級：__________"
+			},
+			{
+				id: "info_name",
+				text: "姓名：__________"
+			},
+			{
+				id: "info_seat",
+				text: "座號：______"
+			},
+			{
+				id: "info_date",
+				text: "日期：__________"
+			}
+		]
+	};
+}
+function createDefaultExam() {
+	return {
+		showHeader: true,
+		header: createDefaultHeader(),
+		sections: [createSectionFromType("zhToEn", "中翻英", [
+			"蘋果",
+			"香蕉",
+			"學校",
+			"書本",
+			"桌子"
+		]), createSectionFromType("enToZh", "英翻中", [
+			"Apple",
+			"Banana",
+			"School",
+			"Book",
+			"Table"
+		])],
+		blankSections: [],
+		columnsPerRow: 2
+	};
+}
+// src/utils/scoring.ts
+/**
+* Evenly distributes `targetTotalScore` across all questions in a section.
+* Rounds to at most 2 decimal places for clean display.
+*/
+function recalculateAutoScores(questions, targetTotalScore) {
+	if (questions.length === 0) return [];
+	const perQuestion = Number(((Number.isFinite(targetTotalScore) && targetTotalScore >= 0 ? targetTotalScore : 0) / questions.length).toFixed(2));
+	return questions.map((q) => ({
+		...q,
+		score: perQuestion
+	}));
+}
+/**
+* Adds a new question to the section.
+* - If isAutoScore is true: recalculates every question's score evenly.
+* - If isAutoScore is false: preserves ALL existing questions' scores untouched.
+*/
+function addQuestionToSection(section, newId, text = "") {
+	const fallbackScore = section.questions.length > 0 ? section.questions[section.questions.length - 1].score : 5;
+	const nextQuestions = [...section.questions, {
+		id: newId,
+		text,
+		score: section.isAutoScore ? 0 : fallbackScore
+	}];
+	return {
+		...section,
+		questions: section.isAutoScore ? recalculateAutoScores(nextQuestions, section.targetTotalScore) : nextQuestions
+	};
+}
+/**
+* Deletes a question from the section.
+* - If isAutoScore is true: recalculates remaining questions' scores evenly.
+* - If isAutoScore is false: preserves ALL remaining questions' scores untouched.
+*/
+function deleteQuestionFromSection(section, questionId) {
+	const nextQuestions = section.questions.filter((q) => q.id !== questionId);
+	return {
+		...section,
+		questions: section.isAutoScore ? recalculateAutoScores(nextQuestions, section.targetTotalScore) : nextQuestions
+	};
+}
+/**
+* Manually modifies one question's score.
+* Immediately disables auto-average scoring (`isAutoScore = false`) for THIS section only,
+* leaving all other questions' scores completely untouched.
+*/
+function updateQuestionScore(section, questionId, rawScore) {
+	const cleanScore = Number.isFinite(rawScore) && rawScore >= 0 ? Number(rawScore.toFixed(2)) : 0;
+	return {
+		...section,
+		isAutoScore: false,
+		questions: section.questions.map((q) => q.id === questionId ? {
+			...q,
+			score: cleanScore
+		} : q)
+	};
+}
+/**
+* Updates the section target total score (used in auto mode).
+* When in auto mode, immediately recalculates every question's score.
+*/
+function updateSectionTargetTotal(section, rawTotal) {
+	const cleanTotal = Number.isFinite(rawTotal) && rawTotal >= 0 ? Number(rawTotal.toFixed(2)) : 0;
+	return {
+		...section,
+		targetTotalScore: cleanTotal,
+		questions: section.isAutoScore ? recalculateAutoScores(section.questions, cleanTotal) : section.questions
+	};
+}
+/**
+* Re-enables auto-average scoring for the section and recalculates scores evenly.
+*/
+function enableAutoScore(section) {
+	return {
+		...section,
+		isAutoScore: true,
+		questions: recalculateAutoScores(section.questions, section.targetTotalScore)
+	};
+}
+/**
+* Returns the actual displayed sum of scores in the section.
+*/
+function getSectionSumScore(section) {
+	if (section.questions.length === 0) return 0;
+	const sum = section.questions.reduce((acc, q) => acc + (Number.isFinite(q.score) ? q.score : 0), 0);
+	return Number(sum.toFixed(2));
+}
+function formatScore(score) {
+	if (!Number.isFinite(score)) return "0";
+	return Number(score.toFixed(2)).toString();
+}
+function getSectionLetter(index) {
+	if (index >= 0 && index < 26) return String.fromCharCode(65 + index);
+	return String(index + 1);
+}
+// src/config/questionTypes.ts
+var QUESTION_TYPE_REGISTRY = {
+	zhToEn: {
+		type: "zhToEn",
+		label: "中翻英",
+		defaultTitle: "中翻英",
+		description: "中文題目搭配固定長度英文作答線（輸出可選單底線或四線三格）",
+		placeholder: "輸入中文題目",
+		supportsLayoutToggle: true,
+		defaultLayoutMode: "horizontal",
+		supportsFourLineOption: true,
+		defaultInitialCount: 10,
+		defaultQuestionPrompts: Array(10).fill("")
+	},
+	enToZh: {
+		type: "enToZh",
+		label: "英翻中",
+		defaultTitle: "英翻中",
+		description: "英文單字／片語搭配固定長度中文作答線",
+		placeholder: "輸入英文單字",
+		supportsLayoutToggle: true,
+		defaultLayoutMode: "horizontal",
+		supportsFourLineOption: false,
+		defaultInitialCount: 10,
+		defaultQuestionPrompts: Array(10).fill("")
+	},
+	sentence: {
+		type: "sentence",
+		label: "造句題",
+		defaultTitle: "造句題",
+		description: "題目與書寫底線各佔一行，提供完整單行造句作答空間",
+		placeholder: "輸入造句題目或提示詞（例如：apple）",
+		supportsLayoutToggle: false,
+		defaultLayoutMode: "horizontal",
+		supportsFourLineOption: false,
+		defaultInitialCount: 1,
+		defaultQuestionPrompts: [""]
+	}
+};
+var QUESTION_TYPE_OPTIONS = [
+	QUESTION_TYPE_REGISTRY.zhToEn,
+	QUESTION_TYPE_REGISTRY.enToZh,
+	QUESTION_TYPE_REGISTRY.sentence
+];
+function getQuestionTypeMeta(type) {
+	return QUESTION_TYPE_REGISTRY[type] ?? QUESTION_TYPE_REGISTRY.zhToEn;
+}
+function createSectionFromType(type, customTitle, promptsOverride, questionCount) {
+	const meta = getQuestionTypeMeta(type);
+	let prompts;
+	if (promptsOverride) prompts = promptsOverride;
+	else {
+		const safeCount = typeof questionCount === "number" && Number.isFinite(questionCount) ? Math.max(1, Math.min(100, Math.floor(questionCount))) : meta.defaultInitialCount;
+		prompts = Array.from({ length: safeCount }, () => "");
+	}
+	const rawQuestions = prompts.map((text) => ({
+		id: createId(type),
+		text,
+		score: 0
+	}));
+	return {
+		id: createId(`sec_${type}`),
+		type,
+		title: customTitle?.trim() || meta.defaultTitle,
+		layoutMode: meta.defaultLayoutMode,
+		isAutoScore: true,
+		targetTotalScore: 100,
+		questions: recalculateAutoScores(rawQuestions, 100)
+	};
+}
+// node_modules/react/cjs/react-jsx-runtime.production.js
+/**
+* @license React
+* react-jsx-runtime.production.js
+*
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*/
+var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin$1(((exports) => {
+	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
+	function jsxProd(type, config, maybeKey) {
+		var key = null;
+		void 0 !== maybeKey && (key = "" + maybeKey);
+		void 0 !== config.key && (key = "" + config.key);
+		if ("key" in config) {
+			maybeKey = {};
+			for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
+		} else maybeKey = config;
+		config = maybeKey.ref;
+		return {
+			$$typeof: REACT_ELEMENT_TYPE,
+			type,
+			key,
+			ref: void 0 !== config ? config : null,
+			props: maybeKey
+		};
+	}
+	exports.Fragment = REACT_FRAGMENT_TYPE;
+	exports.jsx = jsxProd;
+	exports.jsxs = jsxProd;
+}));
+// src/components/AddQuestionTypeModal.tsx
+var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin$1(((exports, module) => {
+	module.exports = require_react_jsx_runtime_production();
+})))();
+var DEFAULT_TYPE = QUESTION_TYPE_OPTIONS[0].type;
+var AddQuestionTypeModal = ({ isOpen, onClose, onConfirm }) => {
+	const [selectedType, setSelectedType] = (0, import_react.useState)(DEFAULT_TYPE);
+	const [customTitle, setCustomTitle] = (0, import_react.useState)(getQuestionTypeMeta(DEFAULT_TYPE).defaultTitle);
+	const [titleEdited, setTitleEdited] = (0, import_react.useState)(false);
+	const [questionCountInput, setQuestionCountInput] = (0, import_react.useState)(String(getQuestionTypeMeta(DEFAULT_TYPE).defaultInitialCount));
+	const [countEdited, setCountEdited] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (isOpen) {
+			const initialMeta = getQuestionTypeMeta(DEFAULT_TYPE);
+			setSelectedType(DEFAULT_TYPE);
+			setCustomTitle(initialMeta.defaultTitle);
+			setTitleEdited(false);
+			setQuestionCountInput(String(initialMeta.defaultInitialCount));
+			setCountEdited(false);
+		}
+	}, [isOpen]);
+	if (!isOpen) return null;
+	const meta = getQuestionTypeMeta(selectedType);
+	const parsedCount = parseInt(questionCountInput, 10);
+	const safeCount = Number.isFinite(parsedCount) ? Math.max(1, Math.min(100, parsedCount)) : meta.defaultInitialCount;
+	const previewScore = Number((100 / safeCount).toFixed(2)).toString();
+	const handleTypeSelect = (nextType) => {
+		const nextMeta = getQuestionTypeMeta(nextType);
+		setSelectedType(nextType);
+		if (!titleEdited) setCustomTitle(nextMeta.defaultTitle);
+		if (!countEdited) setQuestionCountInput(String(nextMeta.defaultInitialCount));
+	};
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		onConfirm(selectedType, customTitle.trim() || meta.defaultTitle, safeCount);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "print:hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[1px] p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "add-type-modal-title",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+			onSubmit: handleSubmit,
+			className: "w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-5 py-4 border-b border-slate-100 flex items-center justify-between",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						id: "add-type-modal-title",
+						className: "text-base font-bold text-slate-900",
+						children: "新增題型"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "關閉視窗",
+						className: "p-1 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100 cursor-pointer",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-5 space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-1.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "question-type-select",
+									className: "block text-xs font-semibold text-slate-700",
+									children: "選擇題型"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+									id: "question-type-select",
+									value: selectedType,
+									onChange: (e) => handleTypeSelect(e.target.value),
+									className: "w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:border-blue-600 focus:outline-none cursor-pointer",
+									children: QUESTION_TYPE_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: option.type,
+										children: option.label
+									}, option.type))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-slate-500 leading-relaxed",
+									children: meta.description
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "sm:col-span-2 space-y-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "section-title-input",
+									className: "block text-xs font-semibold text-slate-700",
+									children: "大題標題"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									id: "section-title-input",
+									type: "text",
+									value: customTitle,
+									onChange: (e) => {
+										setCustomTitle(e.target.value);
+										setTitleEdited(true);
+									},
+									placeholder: meta.defaultTitle,
+									className: "w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:border-blue-600 focus:outline-none"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "section-count-input",
+									className: "block text-xs font-semibold text-slate-700",
+									children: "題目數量"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									id: "section-count-input",
+									type: "number",
+									min: 1,
+									max: 100,
+									step: 1,
+									value: questionCountInput,
+									onChange: (e) => {
+										setQuestionCountInput(e.target.value);
+										setCountEdited(true);
+									},
+									onBlur: () => setQuestionCountInput(String(safeCount)),
+									className: "w-full px-3 py-2 text-sm font-mono tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg focus:border-blue-600 focus:outline-none"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-slate-50 border border-slate-200/80 rounded-lg p-3 space-y-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-[11px] font-medium text-slate-500 tabular-nums",
+								children: [
+									"題型格式示意（預設建立 ",
+									safeCount,
+									" 題，每題 ",
+									previewScore,
+									" 分）"
+								]
+							}), selectedType === "sentence" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white border border-slate-200 rounded px-3 py-2.5 text-xs text-slate-900 space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. 請用 apple 造句" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-slate-500",
+										children: [
+											"(",
+											previewScore,
+											"分)"
+										]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-full border-b border-slate-900 h-3" })]
+							}) : selectedType === "zhToEn" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white border border-slate-200 rounded px-3 py-2.5 text-xs text-slate-900 flex items-baseline gap-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold",
+										children: "1."
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "蘋果：" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-24 border-b border-slate-900" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-slate-500",
+										children: [
+											"(",
+											previewScore,
+											"分)"
+										]
+									})
+								]
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white border border-slate-200 rounded px-3 py-2.5 text-xs text-slate-900 flex items-baseline gap-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold",
+										children: "1."
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Apple：" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-24 border-b border-slate-900" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-slate-500",
+										children: [
+											"(",
+											previewScore,
+											"分)"
+										]
+									})
+								]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer",
+						children: "取消"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "submit",
+						className: "px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors cursor-pointer",
+						children: "確定"
+					})]
+				})
+			]
+		})
+	});
+};
 // node_modules/@dnd-kit/utilities/dist/utilities.esm.js
 var import_react_dom = require_react_dom();
-var import_client = require_client();
-var import_react = /* @__PURE__ */ __toESM(require_react());
 function useCombinedRefs() {
 	for (var _len = arguments.length, refs = new Array(_len), _key = 0; _key < _len; _key++) refs[_key] = arguments[_key];
 	return (0, import_react.useMemo)(() => (node) => {
@@ -14535,7 +15508,7 @@ var disabledTransition = /*#__PURE__*/ CSS$1.Transition.toString({
 	duration: 0,
 	easing: "linear"
 });
-var defaultAttributes$1 = { roleDescription: "sortable" };
+var defaultAttributes = { roleDescription: "sortable" };
 function useDerivedTransform(_ref) {
 	let { disabled, index, node, rect } = _ref;
 	const [derivedTransform, setDerivedtransform] = (0, import_react.useState)(null);
@@ -14598,7 +15571,7 @@ function useSortable(_ref) {
 		id,
 		data,
 		attributes: {
-			...defaultAttributes$1,
+			...defaultAttributes,
 			...userDefinedAttributes
 		},
 		disabled: disabled.draggable
@@ -14791,474 +15764,21 @@ function isAfter(a, b) {
 	if (!isSameContainer(a, b)) return false;
 	return a.data.current.sortable.index < b.data.current.sortable.index;
 }
-// node_modules/lucide-react/dist/esm/shared/src/utils.js
 /**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
-var toPascalCase = (string) => {
-	const camelCase = toCamelCase(string);
-	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
-};
-var mergeClasses = (...classes) => classes.filter((className, index, array) => {
-	return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
-}).join(" ").trim();
-var hasA11yProp = (props) => {
-	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
-};
-// node_modules/lucide-react/dist/esm/defaultAttributes.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var defaultAttributes = {
-	xmlns: "http://www.w3.org/2000/svg",
-	width: 24,
-	height: 24,
-	viewBox: "0 0 24 24",
-	fill: "none",
-	stroke: "currentColor",
-	strokeWidth: 2,
-	strokeLinecap: "round",
-	strokeLinejoin: "round"
-};
-// node_modules/lucide-react/dist/esm/Icon.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => (0, import_react.createElement)("svg", {
-	ref,
-	...defaultAttributes,
-	width: size,
-	height: size,
-	stroke: color,
-	strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
-	className: mergeClasses("lucide", className),
-	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
-	...rest
-}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
-// node_modules/lucide-react/dist/esm/createLucideIcon.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var createLucideIcon = (iconName, iconNode) => {
-	const Component = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon, {
-		ref,
-		iconNode,
-		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
-		...props
-	}));
-	Component.displayName = toPascalCase(iconName);
-	return Component;
-};
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowLeftRight = createLucideIcon("arrow-left-right", [
-	["path", {
-		d: "M8 3 4 7l4 4",
-		key: "9rb6wj"
-	}],
-	["path", {
-		d: "M4 7h16",
-		key: "6tx8e3"
-	}],
-	["path", {
-		d: "m16 21 4-4-4-4",
-		key: "siv7j2"
-	}],
-	["path", {
-		d: "M20 17H4",
-		key: "h6l3hr"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowUpDown = createLucideIcon("arrow-up-down", [
-	["path", {
-		d: "m21 16-4 4-4-4",
-		key: "f6ql7i"
-	}],
-	["path", {
-		d: "M17 20V4",
-		key: "1ejh1v"
-	}],
-	["path", {
-		d: "m3 8 4-4 4 4",
-		key: "11wl7u"
-	}],
-	["path", {
-		d: "M7 4v16",
-		key: "1glfcx"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Columns2 = createLucideIcon("columns-2", [["rect", {
-	width: "18",
-	height: "18",
-	x: "3",
-	y: "3",
-	rx: "2",
-	key: "afitv7"
-}], ["path", {
-	d: "M12 3v18",
-	key: "108xh3"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Columns3 = createLucideIcon("columns-3", [
-	["rect", {
-		width: "18",
-		height: "18",
-		x: "3",
-		y: "3",
-		rx: "2",
-		key: "afitv7"
-	}],
-	["path", {
-		d: "M9 3v18",
-		key: "fh3hqa"
-	}],
-	["path", {
-		d: "M15 3v18",
-		key: "14nvp0"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Download = createLucideIcon("download", [
-	["path", {
-		d: "M12 15V3",
-		key: "m9g1x1"
-	}],
-	["path", {
-		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
-		key: "ih7n3h"
-	}],
-	["path", {
-		d: "m7 10 5 5 5-5",
-		key: "brsn70"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FileDown = createLucideIcon("file-down", [
-	["path", {
-		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
-		key: "1rqfz7"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["path", {
-		d: "M12 18v-6",
-		key: "17g6i2"
-	}],
-	["path", {
-		d: "m9 15 3 3 3-3",
-		key: "1npd3o"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FileText = createLucideIcon("file-text", [
-	["path", {
-		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
-		key: "1rqfz7"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["path", {
-		d: "M10 9H8",
-		key: "b1mrlr"
-	}],
-	["path", {
-		d: "M16 13H8",
-		key: "t4e002"
-	}],
-	["path", {
-		d: "M16 17H8",
-		key: "z1uh3a"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var GripVertical = createLucideIcon("grip-vertical", [
-	["circle", {
-		cx: "9",
-		cy: "12",
-		r: "1",
-		key: "1vctgf"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "5",
-		r: "1",
-		key: "hp0tcf"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "19",
-		r: "1",
-		key: "fkjjf6"
-	}],
-	["circle", {
-		cx: "15",
-		cy: "12",
-		r: "1",
-		key: "1tmaij"
-	}],
-	["circle", {
-		cx: "15",
-		cy: "5",
-		r: "1",
-		key: "19l28e"
-	}],
-	["circle", {
-		cx: "15",
-		cy: "19",
-		r: "1",
-		key: "f4zoj3"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var LoaderCircle = createLucideIcon("loader-circle", [["path", {
-	d: "M21 12a9 9 0 1 1-6.219-8.56",
-	key: "13zald"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Plus = createLucideIcon("plus", [["path", {
-	d: "M5 12h14",
-	key: "1ays0h"
-}], ["path", {
-	d: "M12 5v14",
-	key: "s699le"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Printer = createLucideIcon("printer", [
-	["path", {
-		d: "M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2",
-		key: "143wyd"
-	}],
-	["path", {
-		d: "M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6",
-		key: "1itne7"
-	}],
-	["rect", {
-		x: "6",
-		y: "14",
-		width: "12",
-		height: "8",
-		rx: "1",
-		key: "1ue0tg"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
-	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
-	key: "1357e3"
-}], ["path", {
-	d: "M3 3v5h5",
-	key: "1xhq8a"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var TextAlignCenter = createLucideIcon("text-align-center", [
-	["path", {
-		d: "M21 5H3",
-		key: "1fi0y6"
-	}],
-	["path", {
-		d: "M17 12H7",
-		key: "16if0g"
-	}],
-	["path", {
-		d: "M19 19H5",
-		key: "vjpgq2"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var TextAlignEnd = createLucideIcon("text-align-end", [
-	["path", {
-		d: "M21 5H3",
-		key: "1fi0y6"
-	}],
-	["path", {
-		d: "M21 12H9",
-		key: "dn1m92"
-	}],
-	["path", {
-		d: "M21 19H7",
-		key: "4cu937"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var TextAlignStart = createLucideIcon("text-align-start", [
-	["path", {
-		d: "M21 5H3",
-		key: "1fi0y6"
-	}],
-	["path", {
-		d: "M15 12H3",
-		key: "6jk70r"
-	}],
-	["path", {
-		d: "M17 19H3",
-		key: "z6ezky"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Trash2 = createLucideIcon("trash-2", [
-	["path", {
-		d: "M10 11v6",
-		key: "nco0om"
-	}],
-	["path", {
-		d: "M14 11v6",
-		key: "outv1u"
-	}],
-	["path", {
-		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
-		key: "miytrc"
-	}],
-	["path", {
-		d: "M3 6h18",
-		key: "d0wm0j"
-	}],
-	["path", {
-		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
-		key: "e791ji"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var TriangleAlert = createLucideIcon("triangle-alert", [
-	["path", {
-		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
-		key: "wmoenq"
-	}],
-	["path", {
-		d: "M12 9v4",
-		key: "juzpu7"
-	}],
-	["path", {
-		d: "M12 17h.01",
-		key: "p32p05"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var X$1 = createLucideIcon("x", [["path", {
-	d: "M18 6 6 18",
-	key: "1bl5f8"
-}], ["path", {
-	d: "m6 6 12 12",
-	key: "d8bk6v"
-}]]);
-/**
-* Arranges questions according to the section's `layoutMode`:
+* Arranges questions according to the section's type & `layoutMode`:
+* - 'sentence': 1 full-width question per band (prompt on row 1, underline on row 2)
 * - 'horizontal': left-right-left-right row-by-row starting from question 2
 * - 'vertical': 5 questions vertically per column, expanding rightward to the next column
 */
-function buildQuestionBands(questions, columnsPerRow, layoutMode = "horizontal") {
+function buildQuestionBands(questions, columnsPerRow, layoutMode = "horizontal", sectionType = "zhToEn") {
 	if (questions.length === 0) return [];
 	const numbered = questions.map((question, idx) => ({
 		question,
 		number: idx + 1
+	}));
+	if (sectionType === "sentence") return numbered.map((item, idx) => ({
+		bandIndex: idx,
+		columns: [[item]]
 	}));
 	if (layoutMode === "vertical") {
 		const allColumns = [];
@@ -15304,140 +15824,7 @@ function packChunksIntoPages(chunks, heightsByKey, maxPageContentHeight) {
 	if (currentPage.length > 0) pages.push(currentPage);
 	return pages;
 }
-// src/utils/scoring.ts
-/**
-* Evenly distributes `targetTotalScore` across all questions in a section.
-* Rounds to at most 2 decimal places for clean display.
-*/
-function recalculateAutoScores(questions, targetTotalScore) {
-	if (questions.length === 0) return [];
-	const perQuestion = Number(((Number.isFinite(targetTotalScore) && targetTotalScore >= 0 ? targetTotalScore : 0) / questions.length).toFixed(2));
-	return questions.map((q) => ({
-		...q,
-		score: perQuestion
-	}));
-}
-/**
-* Adds a new question to the section.
-* - If isAutoScore is true: recalculates every question's score evenly.
-* - If isAutoScore is false: preserves ALL existing questions' scores untouched.
-*/
-function addQuestionToSection(section, newId, text = "") {
-	const fallbackScore = section.questions.length > 0 ? section.questions[section.questions.length - 1].score : 5;
-	const nextQuestions = [...section.questions, {
-		id: newId,
-		text,
-		score: section.isAutoScore ? 0 : fallbackScore
-	}];
-	return {
-		...section,
-		questions: section.isAutoScore ? recalculateAutoScores(nextQuestions, section.targetTotalScore) : nextQuestions
-	};
-}
-/**
-* Deletes a question from the section.
-* - If isAutoScore is true: recalculates remaining questions' scores evenly.
-* - If isAutoScore is false: preserves ALL remaining questions' scores untouched.
-*/
-function deleteQuestionFromSection(section, questionId) {
-	const nextQuestions = section.questions.filter((q) => q.id !== questionId);
-	return {
-		...section,
-		questions: section.isAutoScore ? recalculateAutoScores(nextQuestions, section.targetTotalScore) : nextQuestions
-	};
-}
-/**
-* Manually modifies one question's score.
-* Immediately disables auto-average scoring (`isAutoScore = false`) for THIS section only,
-* leaving all other questions' scores completely untouched.
-*/
-function updateQuestionScore(section, questionId, rawScore) {
-	const cleanScore = Number.isFinite(rawScore) && rawScore >= 0 ? Number(rawScore.toFixed(2)) : 0;
-	return {
-		...section,
-		isAutoScore: false,
-		questions: section.questions.map((q) => q.id === questionId ? {
-			...q,
-			score: cleanScore
-		} : q)
-	};
-}
-/**
-* Updates the section target total score (used in auto mode).
-* When in auto mode, immediately recalculates every question's score.
-*/
-function updateSectionTargetTotal(section, rawTotal) {
-	const cleanTotal = Number.isFinite(rawTotal) && rawTotal >= 0 ? Number(rawTotal.toFixed(2)) : 0;
-	return {
-		...section,
-		targetTotalScore: cleanTotal,
-		questions: section.isAutoScore ? recalculateAutoScores(section.questions, cleanTotal) : section.questions
-	};
-}
-/**
-* Re-enables auto-average scoring for the section and recalculates scores evenly.
-*/
-function enableAutoScore(section) {
-	return {
-		...section,
-		isAutoScore: true,
-		questions: recalculateAutoScores(section.questions, section.targetTotalScore)
-	};
-}
-/**
-* Returns the actual displayed sum of scores in the section.
-*/
-function getSectionSumScore(section) {
-	if (section.questions.length === 0) return 0;
-	const sum = section.questions.reduce((acc, q) => acc + (Number.isFinite(q.score) ? q.score : 0), 0);
-	return Number(sum.toFixed(2));
-}
-function formatScore(score) {
-	if (!Number.isFinite(score)) return "0";
-	return Number(score.toFixed(2)).toString();
-}
-function getSectionLetter(index) {
-	if (index >= 0 && index < 26) return String.fromCharCode(65 + index);
-	return String(index + 1);
-}
-// node_modules/react/cjs/react-jsx-runtime.production.js
-/**
-* @license React
-* react-jsx-runtime.production.js
-*
-* Copyright (c) Meta Platforms, Inc. and affiliates.
-*
-* This source code is licensed under the MIT license found in the
-* LICENSE file in the root directory of this source tree.
-*/
-var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin$1(((exports) => {
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-	function jsxProd(type, config, maybeKey) {
-		var key = null;
-		void 0 !== maybeKey && (key = "" + maybeKey);
-		void 0 !== config.key && (key = "" + config.key);
-		if ("key" in config) {
-			maybeKey = {};
-			for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
-		} else maybeKey = config;
-		config = maybeKey.ref;
-		return {
-			$$typeof: REACT_ELEMENT_TYPE,
-			type,
-			key,
-			ref: void 0 !== config ? config : null,
-			props: maybeKey
-		};
-	}
-	exports.Fragment = REACT_FRAGMENT_TYPE;
-	exports.jsx = jsxProd;
-	exports.jsxs = jsxProd;
-}));
 // src/components/BlankBlockView.tsx
-var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin$1(((exports, module) => {
-	module.exports = require_react_jsx_runtime_production();
-})))();
 var BlankBlockView = ({ blankId, onDelete, readOnlyPreview = false }) => {
 	if (readOnlyPreview) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "h-[158px] w-full",
@@ -15751,15 +16138,110 @@ var FourLineBlank = ({ width = 112, height = 38, className = "" }) => {
 	});
 };
 // src/components/QuestionBandView.tsx
-var QuestionBandView = ({ band, columnsPerRow, placeholder, focusedQuestionId, onFocusHandled, onQuestionTextChange, onQuestionScoreChange, onDeleteQuestion, onEnterSubmit, answerLineStyle = "underline", readOnlyPreview = false }) => {
+var QuestionBandView = ({ band, sectionType, columnsPerRow, focusedQuestionId, onFocusHandled, onQuestionTextChange, onQuestionScoreChange, onDeleteQuestion, onEnterSubmit, answerLineStyle = "underline", readOnlyPreview = false }) => {
+	const placeholder = getQuestionTypeMeta(sectionType).placeholder;
+	if (sectionType === "sentence") {
+		const item = band.columns[0]?.[0];
+		if (!item) return null;
+		const { question, number } = item;
+		if (readOnlyPreview) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "py-1 flex flex-col gap-1",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "min-h-[28px] flex items-baseline justify-between gap-2 text-[14px] leading-snug text-slate-950",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-baseline gap-1 min-w-0 flex-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "font-semibold tabular-nums shrink-0",
+						children: [number, "."]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "break-words",
+						children: question.text || "________________"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "text-[11.5px] text-slate-600 tabular-nums shrink-0",
+					children: [
+						"(",
+						formatScore(question.score),
+						"分)"
+					]
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "w-full h-7 border-b border-slate-950",
+				"aria-hidden": "true"
+			})]
+		});
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "group/q py-1 px-1 -mx-1 rounded hover:bg-slate-50/90 print:hover:bg-transparent transition-colors flex flex-col gap-1",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "min-h-[28px] flex items-center gap-1.5 text-[14px] leading-snug text-slate-950",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "font-semibold tabular-nums shrink-0",
+						children: [number, "."]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "text",
+						value: question.text,
+						placeholder,
+						"aria-label": `第 ${number} 題造句題目`,
+						ref: (el) => {
+							if (el && focusedQuestionId === question.id) {
+								el.focus();
+								onFocusHandled();
+							}
+						},
+						onChange: (e) => onQuestionTextChange(question.id, e.target.value),
+						onKeyDown: (e) => {
+							if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+								e.preventDefault();
+								onEnterSubmit();
+							}
+						},
+						className: "min-w-[120px] flex-1 bg-transparent text-[14px] text-slate-950 placeholder:text-slate-300 border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:outline-none py-0.5 print-clean-input"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						className: "inline-flex items-center shrink-0 text-[11.5px] text-slate-600 tabular-nums",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "(" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "number",
+								min: 0,
+								step: "any",
+								value: question.score,
+								onChange: (e) => {
+									const parsed = parseFloat(e.target.value);
+									onQuestionScoreChange(question.id, Number.isNaN(parsed) ? 0 : parsed);
+								},
+								"aria-label": `第 ${number} 題配分`,
+								className: "w-8 text-center bg-transparent font-mono tabular-nums text-slate-800 border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:bg-white focus:outline-none print-clean-input"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "分)" })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => onDeleteQuestion(question.id),
+						title: "刪除此題",
+						"aria-label": `刪除第 ${number} 題`,
+						className: "print:hidden opacity-40 group-hover/q:opacity-100 focus:opacity-100 text-slate-400 hover:text-rose-600 p-1 rounded transition-opacity shrink-0 cursor-pointer",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "w-full h-7 border-b border-slate-950",
+				"aria-hidden": "true"
+			})]
+		});
+	}
+	const blankWidthPx = columnsPerRow === 3 ? 76 : 104;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "grid gap-x-5 items-start py-1",
+		className: `grid items-start py-1 ${columnsPerRow === 3 ? "gap-x-4" : "gap-x-5"}`,
 		style: { gridTemplateColumns: `repeat(${columnsPerRow}, minmax(0, 1fr))` },
 		children: band.columns.map((column, colIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "flex flex-col gap-2.5 min-w-0",
 			children: column.map(({ question, number }) => {
 				if (readOnlyPreview) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `flex flex-wrap gap-x-1 gap-y-0.5 text-[14px] leading-snug text-slate-950 ${answerLineStyle === "four-line" ? "items-center" : "items-baseline"}`,
+					className: `flex flex-wrap gap-x-1 gap-y-0.5 text-[14px] leading-snug text-slate-950 ${answerLineStyle === "four-line" ? "items-center min-h-[42px]" : "items-baseline min-h-[28px]"}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-semibold tabular-nums shrink-0",
@@ -15770,10 +16252,11 @@ var QuestionBandView = ({ band, columnsPerRow, placeholder, focusedQuestionId, o
 							children: [question.text || "________", "："]
 						}),
 						answerLineStyle === "four-line" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FourLineBlank, {
-							width: 112,
+							width: blankWidthPx,
 							height: 38
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "inline-block w-[112px] shrink-0 border-b border-slate-950 h-[1.15em]",
+							style: { width: `${blankWidthPx}px` },
+							className: "inline-block shrink-0 border-b border-slate-950 h-[1.15em]",
 							"aria-hidden": "true"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -15787,7 +16270,7 @@ var QuestionBandView = ({ band, columnsPerRow, placeholder, focusedQuestionId, o
 					]
 				}, question.id);
 				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "group/q flex items-center gap-1 text-[14px] leading-snug text-slate-950 rounded px-1 -mx-1 py-0.5 hover:bg-slate-50/90 print:hover:bg-transparent transition-colors",
+					className: `group/q flex items-center gap-1 text-[14px] leading-snug text-slate-950 rounded px-1 -mx-1 py-0.5 hover:bg-slate-50/90 print:hover:bg-transparent transition-colors ${answerLineStyle === "four-line" ? "min-h-[42px]" : "min-h-[28px]"}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-semibold tabular-nums shrink-0 w-5 text-right pr-0.5",
@@ -15811,17 +16294,18 @@ var QuestionBandView = ({ band, columnsPerRow, placeholder, focusedQuestionId, o
 									onEnterSubmit();
 								}
 							},
-							className: "min-w-[54px] flex-1 bg-transparent text-[14px] text-slate-950 placeholder:text-slate-300 border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:outline-none py-0.5 print-clean-input"
+							className: "min-w-[46px] flex-1 bg-transparent text-[14px] text-slate-950 placeholder:text-slate-300 border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:outline-none py-0.5 print-clean-input"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "shrink-0 select-none",
 							children: "："
 						}),
 						answerLineStyle === "four-line" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FourLineBlank, {
-							width: 112,
+							width: blankWidthPx,
 							height: 38
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "inline-block w-[112px] shrink-0 border-b border-slate-950 h-[1.15em]",
+							style: { width: `${blankWidthPx}px` },
+							className: "inline-block shrink-0 border-b border-slate-950 h-[1.15em]",
 							"aria-hidden": "true"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
@@ -15858,15 +16342,16 @@ var QuestionBandView = ({ band, columnsPerRow, placeholder, focusedQuestionId, o
 	});
 };
 // src/components/SectionHeaderBar.tsx
-var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTotalChange, onEnableAutoScore, onSwapSections, dragHandleProps, setDragActivatorRef, readOnlyPreview = false }) => {
+var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTotalChange, onEnableAutoScore, onDeleteSection, dragHandleProps, setDragActivatorRef, readOnlyPreview = false }) => {
 	const sectionLetter = getSectionLetter(sectionOrderIndex);
+	const defaultTitle = getQuestionTypeMeta(section.type).defaultTitle;
 	const count = section.questions.length;
 	const actualSum = getSectionSumScore(section);
 	const firstScore = count > 0 ? section.questions[0].score : 0;
 	const allEqual = count > 0 && section.questions.every((q) => Math.abs(q.score - firstScore) < .001);
 	const printedSummary = count === 0 ? "（共 0 題，總分 0 分）" : allEqual ? `（共 ${count} 題，每題 ${formatScore(firstScore)} 分，總分 ${formatScore(actualSum)} 分）` : `（共 ${count} 題，總分 ${formatScore(actualSum)} 分）`;
 	if (readOnlyPreview) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex flex-wrap items-baseline justify-between gap-2 pb-2",
+		className: "min-h-[38px] flex flex-wrap items-center justify-between gap-2 pb-2.5",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex items-baseline gap-1.5",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -15874,7 +16359,7 @@ var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTot
 				children: [
 					sectionLetter,
 					".",
-					section.title || (section.id === "zhToEn" ? "中翻英" : "英翻中")
+					section.title || defaultTitle
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "text-[12.5px] text-slate-700 tabular-nums",
@@ -15883,7 +16368,7 @@ var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTot
 		})
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex flex-wrap items-center justify-between gap-2 pb-2.5",
+		className: "min-h-[38px] flex flex-wrap items-center justify-between gap-2 pb-2.5",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex items-center gap-1.5 min-w-0 flex-wrap",
 			children: [
@@ -15903,7 +16388,7 @@ var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTot
 					type: "text",
 					value: section.title,
 					onChange: (e) => onTitleChange(e.target.value),
-					placeholder: section.id === "zhToEn" ? "中翻英" : "英翻中",
+					placeholder: defaultTitle,
 					"aria-label": "區塊標題",
 					className: "w-28 sm:w-36 bg-transparent text-[16px] font-bold text-slate-950 border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:outline-none py-0.5 print-clean-input"
 				}),
@@ -15913,7 +16398,7 @@ var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTot
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "print:hidden flex items-center gap-2 text-xs shrink-0",
+			className: "print:hidden flex items-center gap-1.5 text-xs shrink-0",
 			children: [section.isAutoScore ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-md text-slate-700",
 				children: [
@@ -15969,18 +16454,19 @@ var SectionHeaderBar = ({ section, sectionOrderIndex, onTitleChange, onTargetTot
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), "恢復自動平均"]
 					})
 				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
-				onClick: onSwapSections,
-				title: "交換兩大題上下順序",
-				className: "inline-flex items-center gap-1 px-2 py-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors cursor-pointer whitespace-nowrap",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpDown, { className: "w-3.5 h-3.5" }), "對調"]
+				onClick: onDeleteSection,
+				title: "刪除此大題區塊",
+				"aria-label": `刪除 ${section.title || defaultTitle} 大題`,
+				className: "inline-flex items-center justify-center p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors cursor-pointer",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
 			})]
 		})]
 	});
 };
 // src/components/ExamPaperWorkspace.tsx
-var MAX_PAGE_CONTENT_HEIGHT_PX = 956;
+var MAX_PAGE_CONTENT_HEIGHT_PX = 900;
 var SortableSectionStarter = ({ sectionId, isActiveDropTarget, children }) => {
 	const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: sectionId });
 	const style = {
@@ -16001,32 +16487,37 @@ var SortableSectionStarter = ({ sectionId, isActiveDropTarget, children }) => {
 		})
 	});
 };
-var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderChange, onAddInfoField, onSectionOrderChange, onSectionTitleChange, onSectionLayoutModeChange, onSectionTargetTotalChange, onEnableAutoScore, onAddQuestion, onQuestionTextChange, onQuestionScoreChange, onDeleteQuestion, onAddBlankBlock, onDeleteBlankBlock, onPageCountChange, zhToEnStyle, onFourLinePageCountChange }) => {
-	const [activeDragSection, setActiveDragSection] = (0, import_react.useState)(null);
+var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderChange, onAddInfoField, onSectionOrderChange, onSectionTitleChange, onSectionLayoutModeChange, onSectionTargetTotalChange, onEnableAutoScore, onDeleteSection, onAddQuestion, onQuestionTextChange, onQuestionScoreChange, onDeleteQuestion, onAddBlankBlock, onDeleteBlankBlock, onPageCountChange, zhToEnStyle, onFourLinePageCountChange }) => {
+	const [activeDragSectionId, setActiveDragSectionId] = (0, import_react.useState)(null);
 	const [heightsByKey, setHeightsByKey] = (0, import_react.useState)({});
 	const [fourLineHeightsByKey, setFourLineHeightsByKey] = (0, import_react.useState)({});
 	const measureRefs = (0, import_react.useRef)({});
 	const measureFourLineRefs = (0, import_react.useRef)({});
 	const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
+	const sectionById = (0, import_react.useMemo)(() => {
+		const map = {};
+		for (const sec of exam.sections) map[sec.id] = sec;
+		return map;
+	}, [exam.sections]);
 	const chunks = (0, import_react.useMemo)(() => {
-		const list = [{
+		const list = [];
+		if (exam.showHeader) list.push({
 			key: "header",
 			type: "header"
-		}];
-		exam.sectionOrder.forEach((sectionId, sectionOrderIndex) => {
-			const section = exam.sections[sectionId];
-			const bands = buildQuestionBands(section.questions, exam.columnsPerRow, section.layoutMode ?? "horizontal");
+		});
+		exam.sections.forEach((section, sectionOrderIndex) => {
+			const bands = buildQuestionBands(section.questions, exam.columnsPerRow, section.layoutMode ?? "horizontal", section.type);
 			if (bands.length === 0) list.push({
-				key: `section_${sectionId}_empty`,
+				key: `section_${section.id}_empty`,
 				type: "section-empty",
-				sectionId,
+				sectionId: section.id,
 				sectionOrderIndex
 			});
 			else bands.forEach((band, idx) => {
 				list.push({
-					key: `section_${sectionId}_band_${idx}`,
+					key: `section_${section.id}_band_${idx}`,
 					type: "section-band",
-					sectionId,
+					sectionId: section.id,
 					sectionOrderIndex,
 					band,
 					isFirstBand: idx === 0,
@@ -16054,7 +16545,7 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 			const h = el ? Math.ceil(el.getBoundingClientRect().height) : 120;
 			nextHeights[chunk.key] = h;
 			if (heightsByKey[chunk.key] !== h) changed = true;
-			const flEl = chunk.type === "section-band" && chunk.sectionId === "zhToEn" ? measureFourLineRefs.current[chunk.key] : el;
+			const flEl = chunk.type === "section-band" && sectionById[chunk.sectionId]?.type === "zhToEn" ? measureFourLineRefs.current[chunk.key] : el;
 			const flH = flEl ? Math.ceil(flEl.getBoundingClientRect().height) : h;
 			nextFourLineHeights[chunk.key] = flH;
 			if (fourLineHeightsByKey[chunk.key] !== flH) fourLineChanged = true;
@@ -16064,7 +16555,8 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 	}, [
 		chunks,
 		heightsByKey,
-		fourLineHeightsByKey
+		fourLineHeightsByKey,
+		sectionById
 	]);
 	(0, import_react.useLayoutEffect)(() => {
 		measureChunks();
@@ -16078,22 +16570,20 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 		onFourLinePageCountChange(fourLinePages.length);
 	}, [fourLinePages.length, onFourLinePageCountChange]);
 	const handleDragStart = (event) => {
-		setActiveDragSection(event.active.id);
+		setActiveDragSectionId(String(event.active.id));
 	};
 	const handleDragEnd = (event) => {
 		const { active, over } = event;
-		setActiveDragSection(null);
+		setActiveDragSectionId(null);
 		if (!over || active.id === over.id) return;
-		const oldIndex = exam.sectionOrder.indexOf(active.id);
-		const newIndex = exam.sectionOrder.indexOf(over.id);
+		const ids = exam.sections.map((s) => s.id);
+		const oldIndex = ids.indexOf(String(active.id));
+		const newIndex = ids.indexOf(String(over.id));
 		if (oldIndex === -1 || newIndex === -1) return;
-		onSectionOrderChange(arrayMove(exam.sectionOrder, oldIndex, newIndex));
-	};
-	const handleSwapSections = () => {
-		onSectionOrderChange([...exam.sectionOrder].reverse());
+		onSectionOrderChange(arrayMove(ids, oldIndex, newIndex));
 	};
 	const renderSectionAddButton = (sectionId) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "print:hidden pt-2 pb-1",
+		className: "print:hidden pt-2 pb-1 relative z-10",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
 			onClick: () => onAddQuestion(sectionId),
@@ -16101,7 +16591,8 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), "新增一題"]
 		})
 	});
-	const renderChunk = (chunk, readOnlyPreview = false, overrideZhStyle) => {
+	const renderChunk = (chunk, options = {}) => {
+		const { readOnlyPreview = false, isMirror = false, overrideZhStyle } = options;
 		if (chunk.type === "header") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExamHeaderBlock, {
 			header: exam.header,
 			onChange: onHeaderChange,
@@ -16109,116 +16600,82 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 			readOnlyPreview
 		});
 		if (chunk.type === "section-empty") {
-			const section = exam.sections[chunk.sectionId];
-			if (readOnlyPreview) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			const section = sectionById[chunk.sectionId];
+			if (!section) return null;
+			const inner = (dragProps) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "pt-2 pb-3",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeaderBar, {
 						section,
 						sectionOrderIndex: chunk.sectionOrderIndex,
-						onTitleChange: () => {},
-						onTargetTotalChange: () => {},
-						onEnableAutoScore: () => {},
-						onSwapSections: () => {},
-						readOnlyPreview: true
+						onTitleChange: (t) => onSectionTitleChange(section.id, t),
+						onTargetTotalChange: (v) => onSectionTargetTotalChange(section.id, v),
+						onEnableAutoScore: () => onEnableAutoScore(section.id),
+						onDeleteSection: () => onDeleteSection(section.id),
+						dragHandleProps: dragProps?.dragHandleProps,
+						setDragActivatorRef: dragProps?.setActivatorRef,
+						readOnlyPreview
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "text-sm text-slate-400 py-2",
-						children: "（本大題尚無題目）"
+						children: readOnlyPreview ? "（本大題尚無題目）" : "尚無題目，請點擊下方「＋新增一題」建立題目。"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-[34px]" })
+					readOnlyPreview ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-[36px]" }) : renderSectionAddButton(section.id)
 				]
 			});
+			if (readOnlyPreview || isMirror) return inner();
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SortableSectionStarter, {
-				sectionId: chunk.sectionId,
-				isActiveDropTarget: activeDragSection !== null && activeDragSection !== chunk.sectionId,
-				children: ({ dragHandleProps, setActivatorRef }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pt-2 pb-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeaderBar, {
-							section,
-							sectionOrderIndex: chunk.sectionOrderIndex,
-							onTitleChange: (t) => onSectionTitleChange(chunk.sectionId, t),
-							onTargetTotalChange: (v) => onSectionTargetTotalChange(chunk.sectionId, v),
-							onEnableAutoScore: () => onEnableAutoScore(chunk.sectionId),
-							onSwapSections: handleSwapSections,
-							dragHandleProps,
-							setDragActivatorRef: setActivatorRef
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-sm text-slate-400 py-2",
-							children: "尚無題目，請點擊下方「＋新增一題」建立翻譯題目。"
-						}),
-						renderSectionAddButton(chunk.sectionId)
-					]
+				sectionId: section.id,
+				isActiveDropTarget: activeDragSectionId !== null && activeDragSectionId !== section.id,
+				children: ({ dragHandleProps, setActivatorRef }) => inner({
+					dragHandleProps,
+					setActivatorRef
 				})
 			});
 		}
 		if (chunk.type === "section-band") {
-			const section = exam.sections[chunk.sectionId];
-			const placeholder = chunk.sectionId === "zhToEn" ? "輸入中文題目" : "輸入英文單字";
-			const activeLineStyle = chunk.sectionId === "zhToEn" ? overrideZhStyle ?? zhToEnStyle : "underline";
-			const bandContent = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			const section = sectionById[chunk.sectionId];
+			if (!section) return null;
+			const activeLineStyle = section.type === "zhToEn" ? overrideZhStyle ?? zhToEnStyle : "underline";
+			const renderBandInner = (dragProps) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: chunk.isFirstBand ? "pt-2" : "",
 				children: [
 					chunk.isFirstBand && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeaderBar, {
 						section,
 						sectionOrderIndex: chunk.sectionOrderIndex,
-						onTitleChange: (t) => onSectionTitleChange(chunk.sectionId, t),
-						onTargetTotalChange: (v) => onSectionTargetTotalChange(chunk.sectionId, v),
-						onEnableAutoScore: () => onEnableAutoScore(chunk.sectionId),
-						onSwapSections: handleSwapSections,
+						onTitleChange: (t) => onSectionTitleChange(section.id, t),
+						onTargetTotalChange: (v) => onSectionTargetTotalChange(section.id, v),
+						onEnableAutoScore: () => onEnableAutoScore(section.id),
+						onDeleteSection: () => onDeleteSection(section.id),
+						dragHandleProps: dragProps?.dragHandleProps,
+						setDragActivatorRef: dragProps?.setActivatorRef,
 						readOnlyPreview
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuestionBandView, {
 						band: chunk.band,
+						sectionType: section.type,
 						columnsPerRow: exam.columnsPerRow,
-						placeholder,
-						focusedQuestionId,
+						focusedQuestionId: isMirror ? null : focusedQuestionId,
 						onFocusHandled,
-						onQuestionTextChange: (qId, text) => onQuestionTextChange(chunk.sectionId, qId, text),
-						onQuestionScoreChange: (qId, score) => onQuestionScoreChange(chunk.sectionId, qId, score),
-						onDeleteQuestion: (qId) => onDeleteQuestion(chunk.sectionId, qId),
-						onEnterSubmit: () => onAddQuestion(chunk.sectionId),
+						onQuestionTextChange: (qId, text) => onQuestionTextChange(section.id, qId, text),
+						onQuestionScoreChange: (qId, score) => onQuestionScoreChange(section.id, qId, score),
+						onDeleteQuestion: (qId) => onDeleteQuestion(section.id, qId),
+						onEnterSubmit: () => onAddQuestion(section.id),
 						answerLineStyle: activeLineStyle,
 						readOnlyPreview
 					}),
-					chunk.isLastBand && (readOnlyPreview ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-[36px]" }) : renderSectionAddButton(chunk.sectionId))
+					chunk.isLastBand && (readOnlyPreview ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-[36px]" }) : renderSectionAddButton(section.id))
 				]
 			});
-			if (chunk.isFirstBand && !readOnlyPreview) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SortableSectionStarter, {
-				sectionId: chunk.sectionId,
-				isActiveDropTarget: activeDragSection !== null && activeDragSection !== chunk.sectionId,
-				children: ({ dragHandleProps, setActivatorRef }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pt-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeaderBar, {
-							section,
-							sectionOrderIndex: chunk.sectionOrderIndex,
-							onTitleChange: (t) => onSectionTitleChange(chunk.sectionId, t),
-							onTargetTotalChange: (v) => onSectionTargetTotalChange(chunk.sectionId, v),
-							onEnableAutoScore: () => onEnableAutoScore(chunk.sectionId),
-							onSwapSections: handleSwapSections,
-							dragHandleProps,
-							setDragActivatorRef: setActivatorRef
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuestionBandView, {
-							band: chunk.band,
-							columnsPerRow: exam.columnsPerRow,
-							placeholder,
-							focusedQuestionId,
-							onFocusHandled,
-							onQuestionTextChange: (qId, text) => onQuestionTextChange(chunk.sectionId, qId, text),
-							onQuestionScoreChange: (qId, score) => onQuestionScoreChange(chunk.sectionId, qId, score),
-							onDeleteQuestion: (qId) => onDeleteQuestion(chunk.sectionId, qId),
-							onEnterSubmit: () => onAddQuestion(chunk.sectionId),
-							answerLineStyle: activeLineStyle
-						}),
-						chunk.isLastBand && renderSectionAddButton(chunk.sectionId)
-					]
+			if (chunk.isFirstBand && !readOnlyPreview && !isMirror) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SortableSectionStarter, {
+				sectionId: section.id,
+				isActiveDropTarget: activeDragSectionId !== null && activeDragSectionId !== section.id,
+				children: ({ dragHandleProps, setActivatorRef }) => renderBandInner({
+					dragHandleProps,
+					setActivatorRef
 				})
 			});
-			return bandContent;
+			return renderBandInner();
 		}
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlankBlockView, {
 			blankId: chunk.blankId,
@@ -16226,24 +16683,29 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 			readOnlyPreview
 		});
 	};
-	const activeSectionData = activeDragSection ? exam.sections[activeDragSection] : null;
-	const activeSectionIdx = activeDragSection ? exam.sectionOrder.indexOf(activeDragSection) : 0;
+	const activeSectionData = activeDragSectionId ? sectionById[activeDragSectionId] : null;
+	const activeSectionIdx = activeDragSectionId ? exam.sections.findIndex((s) => s.id === activeDragSectionId) : 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "relative py-6 sm:py-8 px-4 flex flex-col items-center overflow-x-auto",
+		className: "relative py-6 sm:py-8 pb-24 px-4 flex flex-col items-center overflow-x-auto",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"aria-hidden": "true",
-				className: "fixed -left-[9999px] top-0 w-[674px] pointer-events-none opacity-0 font-exam",
+				inert: "true",
+				className: "fixed -left-[9999px] top-0 w-[658px] pointer-events-none opacity-0 font-exam",
 				children: [chunks.map((chunk) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					ref: (el) => {
 						measureRefs.current[chunk.key] = el;
 					},
-					children: renderChunk(chunk, true)
-				}, chunk.key)), chunks.filter((c) => c.type === "section-band" && c.sectionId === "zhToEn").map((chunk) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: renderChunk(chunk, { isMirror: true })
+				}, chunk.key)), chunks.filter((c) => c.type === "section-band" && sectionById[c.sectionId]?.type === "zhToEn").map((chunk) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					ref: (el) => {
 						measureFourLineRefs.current[chunk.key] = el;
 					},
-					children: renderChunk(chunk, true, "four-line")
+					children: renderChunk(chunk, {
+						readOnlyPreview: true,
+						isMirror: true,
+						overrideZhStyle: "four-line"
+					})
 				}, `fl_${chunk.key}`))]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DndContext, {
@@ -16251,15 +16713,15 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 				collisionDetection: closestCenter,
 				onDragStart: handleDragStart,
 				onDragEnd: handleDragEnd,
-				onDragCancel: () => setActiveDragSection(null),
+				onDragCancel: () => setActiveDragSectionId(null),
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SortableContext, {
-					items: exam.sectionOrder,
+					items: exam.sections.map((s) => s.id),
 					strategy: verticalListSortingStrategy,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "exam-workspace flex flex-col items-center gap-7",
+						className: "exam-workspace flex flex-col items-center gap-8",
 						children: pages.map((pageChunks, pageIndex) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 							"aria-label": `考卷第 ${pageIndex + 1} 頁`,
-							className: "exam-page relative w-[794px] h-[1123px] bg-white text-slate-950 font-exam shadow-[0_6px_28px_rgba(15,23,42,0.08)] border border-slate-200/90 px-[60px] pt-[56px] pb-[52px] flex flex-col justify-between shrink-0",
+							className: "exam-page relative w-[794px] h-[1123px] bg-white text-slate-950 font-exam shadow-[0_6px_28px_rgba(15,23,42,0.08)] border border-slate-200/90 px-[68px] pt-[72px] pb-[64px] flex flex-col justify-between shrink-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "flex flex-col gap-3",
 								children: (() => {
@@ -16277,39 +16739,39 @@ var ExamPaperWorkspace = ({ exam, focusedQuestionId, onFocusHandled, onHeaderCha
 									return groups.map((group) => {
 										if (!group.sectionId) {
 											const single = group.chunks[0];
-											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: renderChunk(single, false) }, single.key);
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: renderChunk(single) }, single.key);
 										}
-										const sectionId = group.sectionId;
-										const section = exam.sections[sectionId];
+										const section = sectionById[group.sectionId];
+										if (!section) return null;
 										const layoutMode = section.layoutMode ?? "horizontal";
-										const showLeftToggle = group.chunks.some((c) => c.type === "section-empty" || c.type === "section-band" && c.isFirstBand);
+										const showLeftToggle = getQuestionTypeMeta(section.type).supportsLayoutToggle && group.chunks.some((c) => c.type === "section-empty" || c.type === "section-band" && c.isFirstBand);
 										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "relative flex flex-col gap-3",
 											children: [showLeftToggle && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "print:hidden absolute -left-[46px] top-1/2 -translate-y-1/2 z-10 flex flex-col bg-white border border-slate-200 rounded-lg shadow-xs p-0.5 gap-0.5",
+												className: "print:hidden absolute -left-[48px] top-1/2 -translate-y-1/2 z-20 flex flex-col bg-white border border-slate-200 rounded-lg shadow-xs p-0.5 gap-0.5",
 												role: "group",
 												"aria-label": `${section.title} 題目排列方式切換`,
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 													type: "button",
-													onClick: () => onSectionLayoutModeChange(sectionId, "vertical"),
+													onClick: () => onSectionLayoutModeChange(section.id, "vertical"),
 													title: "直向五題一欄（1~5 直排再換右欄）",
 													"aria-pressed": layoutMode === "vertical",
 													className: `w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${layoutMode === "vertical" ? "bg-blue-700 text-white" : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"}`,
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpDown, { className: "w-3.5 h-3.5" })
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 													type: "button",
-													onClick: () => onSectionLayoutModeChange(sectionId, "horizontal"),
+													onClick: () => onSectionLayoutModeChange(section.id, "horizontal"),
 													title: "左右交替並排（1 左 2 右、3 左 4 右）",
 													"aria-pressed": layoutMode === "horizontal",
 													className: `w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${layoutMode === "horizontal" ? "bg-blue-700 text-white" : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"}`,
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeftRight, { className: "w-3.5 h-3.5" })
 												})]
-											}), group.chunks.map((chunk) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: renderChunk(chunk, false) }, chunk.key))]
+											}), group.chunks.map((chunk) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: renderChunk(chunk) }, chunk.key))]
 										}, group.key);
 									});
 								})()
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-								className: "text-center text-[11.5px] text-slate-500 tabular-nums pt-2 select-none",
+								className: "text-center text-[11.5px] text-slate-500 tabular-nums pt-3 select-none",
 								children: [
 									"第 ",
 									pageIndex + 1,
@@ -16519,8 +16981,53 @@ var ExportStyleModals = ({ step, actionType, selectedStyle, estimatedFourLinePag
 		})]
 	});
 };
+// src/components/RightFloatingPanel.tsx
+var RightFloatingPanel = ({ showHeader, hasQuestions, isBlankPage, onOpenAddTypeModal, onClearQuestionTexts, onClearPage, onRestoreHeader }) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("aside", {
+		"aria-label": "頁面快速功能區",
+		className: "print:hidden fixed z-30 left-4 bottom-4 xl:bottom-auto xl:left-5 xl:top-1/2 xl:-translate-y-1/2",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "bg-white/95 backdrop-blur-xs border border-slate-200 shadow-[0_8px_28px_rgba(15,23,42,0.12)] rounded-xl p-2 flex xl:flex-col items-stretch gap-1.5 w-auto xl:w-[140px]",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "hidden xl:block px-2 pt-1 pb-0.5 text-[11px] font-semibold text-slate-500 border-b border-slate-100",
+					children: "考卷功能區"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onOpenAddTypeModal,
+					className: "inline-flex items-center justify-center xl:justify-start gap-2 px-3 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CirclePlus, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "新增題型" })]
+				}),
+				!showHeader && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onRestoreHeader,
+					title: "加入考卷標題與班級姓名基本資料",
+					className: "inline-flex items-center justify-center xl:justify-start gap-2 px-3 py-2 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "加入標題欄" })]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onClearQuestionTexts,
+					disabled: !hasQuestions,
+					title: "僅清除輸入的題目文字，保留現有題型與題數",
+					className: "inline-flex items-center justify-center xl:justify-start gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 disabled:opacity-45 disabled:pointer-events-none border border-slate-200/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eraser, { className: "w-3.5 h-3.5 text-amber-600 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "清空題目" })]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onClearPage,
+					disabled: isBlankPage,
+					title: "清除所有題型與留白區塊，保留考卷標題列",
+					className: "inline-flex items-center justify-center xl:justify-start gap-2 px-3 py-2 text-xs font-medium text-rose-700 bg-rose-50/70 hover:bg-rose-100/80 disabled:opacity-45 disabled:pointer-events-none border border-rose-200/70 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "清空頁面" })]
+				})
+			]
+		})
+	});
+};
 // src/components/TopToolbar.tsx
-var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange, onResetExam, onPrint, onDownloadStandalone, onExportWord, onExportPdf, isDownloadingStandalone, isExportingWord, isExportingPdf }) => {
+var TopToolbar = ({ pageCount, sectionCount, totalQuestions, columnsPerRow, onColumnsChange, onResetExam, onPrint, onDownloadStandalone, onExportWord, onExportPdf, isDownloadingStandalone, isExportingWord, isExportingPdf }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 		className: "print:hidden sticky top-0 z-30 bg-white border-b border-slate-200",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16530,7 +17037,18 @@ var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange,
 					className: "flex items-center shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 						className: "text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0",
-						children: "英文考卷製作工具"
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							href: "./standalone.txt",
+							download: "英文考卷製作工具_單檔版.html",
+							onClick: (e) => {
+								e.preventDefault();
+								if (!isDownloadingStandalone) onDownloadStandalone();
+							},
+							title: "下載可獨立雙擊開啟的單一 HTML 檔案（英文考卷製作工具_單檔版.html）",
+							"aria-busy": isDownloadingStandalone,
+							className: "group inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "英文考卷製作工具" }), isDownloadingStandalone ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin text-blue-700" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5 text-slate-400 group-hover:text-blue-700 transition-colors" })]
+						})
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16553,18 +17071,14 @@ var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange,
 									"aria-hidden": "true",
 									children: "·"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-									"中翻英 ",
-									zhCount,
-									" 題"
-								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [sectionCount, " 大題"] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"aria-hidden": "true",
 									children: "·"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-									"英翻中 ",
-									enCount,
+									"合計 ",
+									totalQuestions,
 									" 題"
 								] })
 							]
@@ -16580,12 +17094,12 @@ var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => onColumnsChange(2),
-								className: `flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${columnsPerRow === 2 ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"}`,
+								className: `flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${columnsPerRow === 2 ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Columns2, { className: "w-3.5 h-3.5" }), "每列 2 欄"]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => onColumnsChange(3),
-								className: `flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${columnsPerRow === 3 ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"}`,
+								className: `flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${columnsPerRow === 3 ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Columns3, { className: "w-3.5 h-3.5" }), "每列 3 欄"]
 							})]
 						})
@@ -16600,14 +17114,6 @@ var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange,
 							title: "重設為預設範例",
 							className: "hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), "重設範例"]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: onDownloadStandalone,
-							disabled: isDownloadingStandalone,
-							title: "下載可獨立雙擊開啟的單一 HTML 檔案",
-							className: "inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-							children: [isDownloadingStandalone ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5 text-slate-600" }), "下載單檔"]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
@@ -16639,10 +17145,10 @@ var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange,
 				children: [
 					"A4 直式 · 共 ",
 					pageCount,
-					" 頁 · 中翻英 ",
-					zhCount,
-					" 題 · 英翻中 ",
-					enCount,
+					" 頁 · ",
+					sectionCount,
+					" 大題 · 合計 ",
+					totalQuestions,
 					" 題"
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16662,82 +17168,6 @@ var TopToolbar = ({ pageCount, zhCount, enCount, columnsPerRow, onColumnsChange,
 		})]
 	});
 };
-// src/utils/defaultExam.ts
-function createId(prefix = "id") {
-	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return `${prefix}_${crypto.randomUUID().slice(0, 8)}`;
-	return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
-}
-function createDefaultExam() {
-	const zhQuestions = [
-		"蘋果",
-		"香蕉",
-		"學校",
-		"書本",
-		"桌子"
-	].map((text, idx) => ({
-		id: `zh_init_${idx + 1}`,
-		text,
-		score: 20
-	}));
-	const enQuestions = [
-		"Apple",
-		"Banana",
-		"School",
-		"Book",
-		"Table"
-	].map((text, idx) => ({
-		id: `en_init_${idx + 1}`,
-		text,
-		score: 20
-	}));
-	return {
-		header: {
-			title: "英文單字測驗",
-			titleAlign: "center",
-			infoAlign: "center",
-			order: ["title", "info"],
-			infoFields: [
-				{
-					id: "info_class",
-					text: "班級：__________"
-				},
-				{
-					id: "info_name",
-					text: "姓名：__________"
-				},
-				{
-					id: "info_seat",
-					text: "座號：______"
-				},
-				{
-					id: "info_date",
-					text: "日期：__________"
-				}
-			]
-		},
-		sectionOrder: ["zhToEn", "enToZh"],
-		sections: {
-			zhToEn: {
-				id: "zhToEn",
-				title: "中翻英",
-				layoutMode: "horizontal",
-				isAutoScore: true,
-				targetTotalScore: 100,
-				questions: recalculateAutoScores(zhQuestions, 100)
-			},
-			enToZh: {
-				id: "enToZh",
-				title: "英翻中",
-				layoutMode: "horizontal",
-				isAutoScore: true,
-				targetTotalScore: 100,
-				questions: recalculateAutoScores(enQuestions, 100)
-			}
-		},
-		blankSections: [],
-		columnsPerRow: 2
-	};
-}
 // node_modules/docx/dist/index.mjs
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 function _typeof$2(o) {
@@ -40388,7 +40818,7 @@ function triggerDownload(blob, filename) {
 }
 function createFourLinePngBytes() {
 	const scale = 3;
-	const w = 336;
+	const w = 312;
 	const h = 114;
 	const canvas = document.createElement("canvas");
 	canvas.width = w;
@@ -40432,82 +40862,84 @@ function createFourLinePngBytes() {
 	return bytes;
 }
 async function exportExamToDocx(exam, zhToEnStyle = "underline") {
-	const usableWidthTwips = convertMillimetersToTwip(178);
+	const usableWidthTwips = convertMillimetersToTwip(172);
 	const fourLinePngBytes = zhToEnStyle === "four-line" ? createFourLinePngBytes() : null;
 	const children = [];
-	for (const subId of exam.header.order) if (subId === "title") children.push(new Paragraph({
-		alignment: mapAlignment(exam.header.titleAlign),
-		spacing: {
-			before: 0,
-			after: 140
-		},
-		children: [new TextRun({
-			text: exam.header.title.trim() || "英文單字測驗",
-			bold: true,
-			size: 40,
-			color: "000000",
-			font: {
-				name: "Plus Jakarta Sans",
-				eastAsia: "Microsoft JhengHei"
-			}
-		})]
-	}));
-	else if (subId === "info" && exam.header.infoFields.length > 0) {
-		const fields = exam.header.infoFields;
-		const cellWidth = Math.floor(usableWidthTwips / fields.length);
-		children.push(new Table({
-			width: {
-				size: usableWidthTwips,
-				type: WidthType.DXA
+	if (exam.showHeader) {
+		for (const subId of exam.header.order) if (subId === "title") children.push(new Paragraph({
+			alignment: mapAlignment(exam.header.titleAlign),
+			spacing: {
+				before: 0,
+				after: 140
 			},
-			layout: TableLayoutType.FIXED,
-			borders: INVISIBLE_TABLE_BORDERS,
-			rows: [new TableRow({
-				cantSplit: true,
-				children: fields.map((field) => new TableCell({
-					width: {
-						size: cellWidth,
-						type: WidthType.DXA
-					},
-					borders: INVISIBLE_CELL_BORDERS,
-					margins: {
-						top: 40,
-						bottom: 120,
-						left: 40,
-						right: 40
-					},
-					children: [new Paragraph({
-						alignment: mapAlignment(exam.header.infoAlign),
-						children: [new TextRun({
-							text: field.text,
-							size: 21,
-							color: "000000",
-							font: {
-								name: "Plus Jakarta Sans",
-								eastAsia: "Microsoft JhengHei"
-							}
-						})]
-					})]
-				}))
+			children: [new TextRun({
+				text: exam.header.title.trim() || "英文單字測驗",
+				bold: true,
+				size: 40,
+				color: "000000",
+				font: {
+					name: "Plus Jakarta Sans",
+					eastAsia: "Microsoft JhengHei"
+				}
 			})]
 		}));
+		else if (subId === "info" && exam.header.infoFields.length > 0) {
+			const fields = exam.header.infoFields;
+			const cellWidth = Math.floor(usableWidthTwips / fields.length);
+			children.push(new Table({
+				width: {
+					size: usableWidthTwips,
+					type: WidthType.DXA
+				},
+				layout: TableLayoutType.FIXED,
+				borders: INVISIBLE_TABLE_BORDERS,
+				rows: [new TableRow({
+					cantSplit: true,
+					children: fields.map((field) => new TableCell({
+						width: {
+							size: cellWidth,
+							type: WidthType.DXA
+						},
+						borders: INVISIBLE_CELL_BORDERS,
+						margins: {
+							top: 40,
+							bottom: 120,
+							left: 40,
+							right: 40
+						},
+						children: [new Paragraph({
+							alignment: mapAlignment(exam.header.infoAlign),
+							children: [new TextRun({
+								text: field.text,
+								size: 21,
+								color: "000000",
+								font: {
+									name: "Plus Jakarta Sans",
+									eastAsia: "Microsoft JhengHei"
+								}
+							})]
+						})]
+					}))
+				})]
+			}));
+		}
+		children.push(new Paragraph({
+			spacing: {
+				before: 40,
+				after: 200
+			},
+			border: { bottom: {
+				color: "111827",
+				space: 4,
+				style: BorderStyle.SINGLE,
+				size: 8
+			} },
+			children: []
+		}));
 	}
-	children.push(new Paragraph({
-		spacing: {
-			before: 40,
-			after: 200
-		},
-		border: { bottom: {
-			color: "111827",
-			space: 4,
-			style: BorderStyle.SINGLE,
-			size: 8
-		} },
-		children: []
-	}));
-	exam.sectionOrder.forEach((sectionId, sectionIdx) => {
-		const section = exam.sections[sectionId];
-		const titleText = `${getSectionLetter(sectionIdx)}.${section.title.trim() || (sectionId === "zhToEn" ? "中翻英" : "英翻中")}`;
+	exam.sections.forEach((section, sectionIdx) => {
+		const defaultTitle = getQuestionTypeMeta(section.type).defaultTitle;
+		const titleText = `${getSectionLetter(sectionIdx)}.${section.title.trim() || defaultTitle}`;
 		const summaryText = buildSectionScoreSummary$1(section);
 		children.push(new Paragraph({
 			keepNext: true,
@@ -40553,9 +40985,68 @@ async function exportExamToDocx(exam, zhToEnStyle = "underline") {
 			}));
 			return;
 		}
+		if (section.type === "sentence") {
+			section.questions.forEach((q, qIdx) => {
+				const promptLabel = q.text.trim() || "________________";
+				children.push(new Paragraph({
+					keepNext: true,
+					spacing: {
+						before: qIdx === 0 ? 40 : 120,
+						after: 60
+					},
+					children: [
+						new TextRun({
+							text: `${qIdx + 1}. `,
+							bold: true,
+							size: 22,
+							color: "000000",
+							font: {
+								name: "Plus Jakarta Sans",
+								eastAsia: "Microsoft JhengHei"
+							}
+						}),
+						new TextRun({
+							text: promptLabel,
+							size: 22,
+							color: "000000",
+							font: {
+								name: "Plus Jakarta Sans",
+								eastAsia: "Microsoft JhengHei"
+							}
+						}),
+						new TextRun({
+							text: `  (${formatScore(q.score)}分)`,
+							size: 18,
+							color: "374151",
+							font: {
+								name: "Plus Jakarta Sans",
+								eastAsia: "Microsoft JhengHei"
+							}
+						})
+					]
+				}));
+				children.push(new Paragraph({
+					spacing: {
+						before: 120,
+						after: 140
+					},
+					border: { bottom: {
+						color: "111827",
+						space: 2,
+						style: BorderStyle.SINGLE,
+						size: 6
+					} },
+					children: [new TextRun({
+						text: " ",
+						size: 22
+					})]
+				}));
+			});
+			return;
+		}
 		const layoutMode = section.layoutMode ?? "horizontal";
-		const useFourLine = sectionId === "zhToEn" && zhToEnStyle === "four-line" && fourLinePngBytes !== null;
-		const bands = buildQuestionBands(section.questions, exam.columnsPerRow, layoutMode);
+		const useFourLine = section.type === "zhToEn" && zhToEnStyle === "four-line" && fourLinePngBytes !== null;
+		const bands = buildQuestionBands(section.questions, exam.columnsPerRow, layoutMode, section.type);
 		const colCount = exam.columnsPerRow;
 		const colWidth = Math.floor(usableWidthTwips / colCount);
 		const buildRowFromColumns = (columns, r) => {
@@ -40581,12 +41072,12 @@ async function exportExamToDocx(exam, zhToEnStyle = "underline") {
 					const blankRun = useFourLine ? new ImageRun({
 						data: fourLinePngBytes,
 						transformation: {
-							width: 112,
+							width: 104,
 							height: 38
 						},
 						type: "png"
 					}) : new TextRun({
-						text: "\xA0".repeat(14),
+						text: "\xA0".repeat(13),
 						underline: {
 							type: UnderlineType.SINGLE,
 							color: "000000"
@@ -40730,9 +41221,10 @@ async function exportExamToDocx(exam, zhToEnStyle = "underline") {
 			})]
 		}));
 	});
+	if (children.length === 0) children.push(new Paragraph({ children: [] }));
 	const doc = new File({
 		creator: "英文考卷製作工具",
-		title: exam.header.title.trim() || "英文單字測驗",
+		title: exam.showHeader ? exam.header.title.trim() || "英文單字測驗" : "空白考卷",
 		sections: [{
 			properties: { page: {
 				size: {
@@ -40741,10 +41233,10 @@ async function exportExamToDocx(exam, zhToEnStyle = "underline") {
 					orientation: PageOrientation.PORTRAIT
 				},
 				margin: {
-					top: convertMillimetersToTwip(16),
-					bottom: convertMillimetersToTwip(16),
-					left: convertMillimetersToTwip(16),
-					right: convertMillimetersToTwip(16)
+					top: convertMillimetersToTwip(19),
+					bottom: convertMillimetersToTwip(19),
+					left: convertMillimetersToTwip(19),
+					right: convertMillimetersToTwip(19)
 				}
 			} },
 			footers: { default: new Footer({ children: [new Paragraph({
@@ -40792,7 +41284,7 @@ async function exportExamToDocx(exam, zhToEnStyle = "underline") {
 			children
 		}]
 	});
-	triggerDownload(await Packer.toBlob(doc), `${(exam.header.title.trim() || "英文單字測驗").replace(/[\\/:*?"<>|]/g, "_")}.docx`);
+	triggerDownload(await Packer.toBlob(doc), `${(exam.showHeader ? exam.header.title.trim() || "英文單字測驗" : "空白考卷").replace(/[\\/:*?"<>|]/g, "_")}.docx`);
 }
 // node_modules/@babel/runtime/helpers/esm/typeof.js
 function _typeof$1(o) {
@@ -82977,10 +83469,10 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 		doc.addFont("NotoSansTC-Bold.ttf", "NotoSansTC", "bold");
 	} else doc.addFont("NotoSansTC-Regular.ttf", "NotoSansTC", "bold");
 	const pageWidth = 210;
-	const margin = 16;
-	const usableWidth = 178;
-	const maxContentY = 277;
-	const blankLineWidthMm = 30;
+	const margin = 19;
+	const usableWidth = 172;
+	const maxContentY = 272;
+	const blankLineWidthMm = exam.columnsPerRow === 3 ? 21 : 28;
 	let y = margin;
 	const ensureSpace = (neededMm) => {
 		if (y + neededMm > maxContentY) {
@@ -82988,45 +83480,47 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 			y = margin;
 		}
 	};
-	for (const subId of exam.header.order) if (subId === "title") {
-		const titleText = exam.header.title.trim() || "英文單字測驗";
-		doc.setFont("NotoSansTC", "bold");
-		doc.setFontSize(19);
-		doc.setTextColor(17, 24, 39);
-		const pos = getAlignedX(exam.header.titleAlign, margin, usableWidth);
-		doc.splitTextToSize(titleText, usableWidth).forEach((line) => {
-			doc.text(line, pos.x, y + 6, { align: pos.align });
-			y += 8.5;
-		});
-		y += 2;
-	} else if (subId === "info" && exam.header.infoFields.length > 0) {
-		doc.setFont("NotoSansTC", "normal");
-		doc.setFontSize(10.5);
-		doc.setTextColor(31, 41, 55);
-		const fields = exam.header.infoFields;
-		const colW = usableWidth / fields.length;
-		fields.forEach((field, idx) => {
-			const cellStart = margin + idx * colW;
-			let textX = cellStart + colW / 2;
-			let align = "center";
-			if (exam.header.infoAlign === "left") {
-				textX = cellStart;
-				align = "left";
-			} else if (exam.header.infoAlign === "right") {
-				textX = cellStart + colW;
-				align = "right";
-			}
-			doc.text(field.text, textX, y + 4.5, {
-				align,
-				maxWidth: colW - 2
+	if (exam.showHeader) {
+		for (const subId of exam.header.order) if (subId === "title") {
+			const titleText = exam.header.title.trim() || "英文單字測驗";
+			doc.setFont("NotoSansTC", "bold");
+			doc.setFontSize(19);
+			doc.setTextColor(17, 24, 39);
+			const pos = getAlignedX(exam.header.titleAlign, margin, usableWidth);
+			doc.splitTextToSize(titleText, usableWidth).forEach((line) => {
+				doc.text(line, pos.x, y + 6, { align: pos.align });
+				y += 8.5;
 			});
-		});
+			y += 2;
+		} else if (subId === "info" && exam.header.infoFields.length > 0) {
+			doc.setFont("NotoSansTC", "normal");
+			doc.setFontSize(10.5);
+			doc.setTextColor(31, 41, 55);
+			const fields = exam.header.infoFields;
+			const colW = usableWidth / fields.length;
+			fields.forEach((field, idx) => {
+				const cellStart = margin + idx * colW;
+				let textX = cellStart + colW / 2;
+				let align = "center";
+				if (exam.header.infoAlign === "left") {
+					textX = cellStart;
+					align = "left";
+				} else if (exam.header.infoAlign === "right") {
+					textX = cellStart + colW;
+					align = "right";
+				}
+				doc.text(field.text, textX, y + 4.5, {
+					align,
+					maxWidth: colW - 2
+				});
+			});
+			y += 8;
+		}
+		doc.setDrawColor(17, 24, 39);
+		doc.setLineWidth(.45);
+		doc.line(margin, y + 1.5, 191, y + 1.5);
 		y += 8;
 	}
-	doc.setDrawColor(17, 24, 39);
-	doc.setLineWidth(.45);
-	doc.line(margin, y + 1.5, 194, y + 1.5);
-	y += 8;
 	const drawFourLineGrid = (x, topY, widthMm) => {
 		doc.setDrawColor(156, 163, 175);
 		doc.setLineWidth(.2);
@@ -83044,6 +83538,20 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 		doc.setLineWidth(.2);
 		doc.setLineDashPattern([], 0);
 		doc.line(x, topY + 9.3, x + widthMm, topY + 9.3);
+	};
+	const measureSentenceQuestion = (qIndex, text, score) => {
+		const scoreStr = `(${formatScore(score)}分)`;
+		doc.setFontSize(8.5);
+		const scoreWidth = doc.getTextWidth(scoreStr);
+		doc.setFont("NotoSansTC", "normal");
+		doc.setFontSize(10.5);
+		const fullPrompt = `${qIndex + 1}. ${text.trim() || "________________"}`;
+		const lines = doc.splitTextToSize(fullPrompt, usableWidth - scoreWidth - 6);
+		return {
+			lines,
+			scoreStr,
+			totalHeight: Math.max(lines.length, 1) * 5 + 9.5 + 2
+		};
 	};
 	const measureBandHeight = (band, colWidth, layoutMode, useFourLine) => {
 		const maxRows = Math.max(...band.columns.map((c) => c.length), 1);
@@ -83071,20 +83579,68 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 			rowHeights
 		};
 	};
-	exam.sectionOrder.forEach((sectionId, sectionIdx) => {
-		const section = exam.sections[sectionId];
-		const layoutMode = section.layoutMode ?? "horizontal";
-		const useFourLine = sectionId === "zhToEn" && zhToEnStyle === "four-line";
-		const titleText = `${getSectionLetter(sectionIdx)}.${section.title.trim() || (sectionId === "zhToEn" ? "中翻英" : "英翻中")}`;
+	exam.sections.forEach((section, sectionIdx) => {
+		const defaultTitle = getQuestionTypeMeta(section.type).defaultTitle;
+		const titleText = `${getSectionLetter(sectionIdx)}.${section.title.trim() || defaultTitle}`;
 		const summaryText = buildSectionScoreSummary(section);
+		const headerHeight = 9;
+		if (sectionIdx > 0) y += 4;
+		if (section.type === "sentence") {
+			const firstMetrics = section.questions.length > 0 ? measureSentenceQuestion(0, section.questions[0].text, section.questions[0].score) : null;
+			ensureSpace(headerHeight + (firstMetrics ? firstMetrics.totalHeight : 10));
+			doc.setFont("NotoSansTC", "bold");
+			doc.setFontSize(12.5);
+			doc.setTextColor(17, 24, 39);
+			doc.text(titleText, margin, y + 4.5);
+			const titleWidth = doc.getTextWidth(titleText);
+			doc.setFont("NotoSansTC", "normal");
+			doc.setFontSize(9.5);
+			doc.setTextColor(75, 85, 99);
+			doc.text(summaryText, margin + titleWidth + 2.5, y + 4.5);
+			y += headerHeight;
+			if (section.questions.length === 0) {
+				doc.setFont("NotoSansTC", "normal");
+				doc.setFontSize(10);
+				doc.setTextColor(107, 114, 128);
+				doc.text("（本大題尚無題目）", 21, y + 4);
+				y += 10;
+				return;
+			}
+			section.questions.forEach((q, qIdx) => {
+				const metrics = measureSentenceQuestion(qIdx, q.text, q.score);
+				ensureSpace(metrics.totalHeight);
+				doc.setFont("NotoSansTC", "normal");
+				doc.setFontSize(10.5);
+				doc.setTextColor(17, 24, 39);
+				let textY = y + 4.8;
+				metrics.lines.forEach((line, lineIdx) => {
+					doc.text(line, margin, textY);
+					if (lineIdx === 0) {
+						doc.setFontSize(8.5);
+						doc.setTextColor(75, 85, 99);
+						doc.text(metrics.scoreStr, 191, textY, { align: "right" });
+						doc.setFontSize(10.5);
+						doc.setTextColor(17, 24, 39);
+					}
+					textY += 5;
+				});
+				const lineY = textY + 5.5;
+				doc.setDrawColor(17, 24, 39);
+				doc.setLineWidth(.32);
+				doc.setLineDashPattern([], 0);
+				doc.line(margin, lineY, 191, lineY);
+				y = lineY + 4;
+			});
+			return;
+		}
+		const layoutMode = section.layoutMode ?? "horizontal";
+		const useFourLine = section.type === "zhToEn" && zhToEnStyle === "four-line";
 		const colGap = 6;
 		const colCount = exam.columnsPerRow;
 		const colWidth = (usableWidth - colGap * (colCount - 1)) / colCount;
-		const bands = buildQuestionBands(section.questions, colCount, layoutMode);
+		const bands = buildQuestionBands(section.questions, colCount, layoutMode, section.type);
 		const firstBandMetrics = bands.length > 0 ? measureBandHeight(bands[0], colWidth, layoutMode, useFourLine) : null;
-		const headerHeight = 9;
 		const initialNeeded = headerHeight + (firstBandMetrics ? firstBandMetrics.bandHeight : 10);
-		if (sectionIdx > 0) y += 4;
 		ensureSpace(initialNeeded);
 		doc.setFont("NotoSansTC", "bold");
 		doc.setFontSize(12.5);
@@ -83100,7 +83656,7 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 			doc.setFont("NotoSansTC", "normal");
 			doc.setFontSize(10);
 			doc.setTextColor(107, 114, 128);
-			doc.text("（本大題尚無題目）", 18, y + 4);
+			doc.text("（本大題尚無題目）", 21, y + 4);
 			y += 10;
 			return;
 		}
@@ -83139,6 +83695,7 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 						else {
 							doc.setDrawColor(17, 24, 39);
 							doc.setLineWidth(.3);
+							doc.setLineDashPattern([], 0);
 							doc.line(lineStartX, baselineY + .6, lineStartX + blankLineWidthMm, baselineY + .6);
 						}
 						doc.setFontSize(8.5);
@@ -83160,6 +83717,7 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 						else {
 							doc.setDrawColor(17, 24, 39);
 							doc.setLineWidth(.3);
+							doc.setLineDashPattern([], 0);
 							doc.line(cellX + 4, blankY + .5, cellX + 4 + blankLineWidthMm, blankY + .5);
 						}
 						doc.setFontSize(8.5);
@@ -83184,31 +83742,58 @@ async function exportExamToPdf(exam, zhToEnStyle = "underline") {
 	doc.setTextColor(107, 114, 128);
 	for (let p = 1; p <= totalPages; p++) {
 		doc.setPage(p);
-		doc.text(`第 ${p} 頁 / 共 ${totalPages} 頁`, pageWidth / 2, 288, { align: "center" });
+		doc.text(`第 ${p} 頁 / 共 ${totalPages} 頁`, pageWidth / 2, 286, { align: "center" });
 	}
-	const safeName = (exam.header.title.trim() || "英文單字測驗").replace(/[\\/:*?"<>|]/g, "_");
+	const safeName = (exam.showHeader ? exam.header.title.trim() || "英文單字測驗" : "空白考卷").replace(/[\\/:*?"<>|]/g, "_");
 	doc.save(`${safeName}.pdf`);
 }
 // src/App.tsx
-var STORAGE_KEY = "english_exam_paper_builder_v1";
+var STORAGE_KEY = "english_exam_paper_builder_v2";
+var LEGACY_STORAGE_KEY = "english_exam_paper_builder_v1";
 function loadInitialExam() {
 	try {
-		const raw = localStorage.getItem(STORAGE_KEY);
-		if (!raw) return createDefaultExam();
-		const parsed = JSON.parse(raw);
-		if (parsed && parsed.header && Array.isArray(parsed.sectionOrder) && parsed.sections?.zhToEn && parsed.sections?.enToZh) return {
-			...parsed,
-			sections: {
-				zhToEn: {
-					...parsed.sections.zhToEn,
-					layoutMode: parsed.sections.zhToEn.layoutMode ?? "horizontal"
-				},
-				enToZh: {
-					...parsed.sections.enToZh,
-					layoutMode: parsed.sections.enToZh.layoutMode ?? "horizontal"
+		const rawV2 = localStorage.getItem(STORAGE_KEY);
+		if (rawV2) {
+			const parsed = JSON.parse(rawV2);
+			if (parsed && parsed.header && Array.isArray(parsed.sections)) return {
+				showHeader: parsed.showHeader ?? true,
+				header: parsed.header,
+				sections: parsed.sections.map((s) => ({
+					...s,
+					type: s.type ?? "zhToEn",
+					layoutMode: s.layoutMode ?? "horizontal"
+				})),
+				blankSections: Array.isArray(parsed.blankSections) ? parsed.blankSections : [],
+				columnsPerRow: parsed.columnsPerRow === 3 ? 3 : 2
+			};
+		}
+		const rawV1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+		if (rawV1) {
+			const legacy = JSON.parse(rawV1);
+			if (legacy && legacy.header && Array.isArray(legacy.sectionOrder) && legacy.sections) {
+				const migratedSections = [];
+				for (const secType of legacy.sectionOrder) {
+					const oldSec = legacy.sections[secType];
+					if (!oldSec) continue;
+					migratedSections.push({
+						id: createId(`sec_${secType}`),
+						type: secType,
+						title: oldSec.title,
+						layoutMode: oldSec.layoutMode ?? "horizontal",
+						isAutoScore: oldSec.isAutoScore,
+						targetTotalScore: oldSec.targetTotalScore,
+						questions: oldSec.questions
+					});
 				}
+				return {
+					showHeader: true,
+					header: legacy.header,
+					sections: migratedSections,
+					blankSections: Array.isArray(legacy.blankSections) ? legacy.blankSections : [],
+					columnsPerRow: legacy.columnsPerRow === 3 ? 3 : 2
+				};
 			}
-		};
+		}
 	} catch {}
 	return createDefaultExam();
 }
@@ -83221,15 +83806,52 @@ function App() {
 	const [modalStep, setModalStep] = (0, import_react.useState)("none");
 	const [pendingAction, setPendingAction] = (0, import_react.useState)(null);
 	const [modalSelectedStyle, setModalSelectedStyle] = (0, import_react.useState)("underline");
+	const [isAddTypeModalOpen, setIsAddTypeModalOpen] = (0, import_react.useState)(false);
 	const [isDownloadingStandalone, setIsDownloadingStandalone] = (0, import_react.useState)(false);
 	const [isExportingWord, setIsExportingWord] = (0, import_react.useState)(false);
 	const [isExportingPdf, setIsExportingPdf] = (0, import_react.useState)(false);
 	const [exportError, setExportError] = (0, import_react.useState)(null);
+	const [undoBanner, setUndoBanner] = (0, import_react.useState)(null);
+	const undoTimerRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		try {
 			localStorage.setItem(STORAGE_KEY, JSON.stringify(exam));
 		} catch {}
 	}, [exam]);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current);
+		};
+	}, []);
+	const showUndoToast = (0, import_react.useCallback)((label, snapshot) => {
+		if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current);
+		setUndoBanner({
+			label,
+			snapshot
+		});
+		undoTimerRef.current = window.setTimeout(() => {
+			setUndoBanner(null);
+			undoTimerRef.current = null;
+		}, 7e3);
+	}, []);
+	const handleUndo = (0, import_react.useCallback)(() => {
+		if (!undoBanner) return;
+		setExam(undoBanner.snapshot);
+		setUndoBanner(null);
+		if (undoTimerRef.current) {
+			window.clearTimeout(undoTimerRef.current);
+			undoTimerRef.current = null;
+		}
+	}, [undoBanner]);
+	const totalQuestions = (0, import_react.useMemo)(() => exam.sections.reduce((acc, s) => acc + s.questions.length, 0), [exam.sections]);
+	const hasZhToEnQuestions = (0, import_react.useMemo)(() => exam.sections.some((s) => s.type === "zhToEn" && s.questions.length > 0), [exam.sections]);
+	const isBlankPage = exam.sections.length === 0 && exam.blankSections.length === 0;
+	const updateSectionById = (0, import_react.useCallback)((sectionId, updater) => {
+		setExam((prev) => ({
+			...prev,
+			sections: prev.sections.map((s) => s.id === sectionId ? updater(s) : s)
+		}));
+	}, []);
 	const handleHeaderChange = (0, import_react.useCallback)((header) => {
 		setExam((prev) => ({
 			...prev,
@@ -83248,98 +83870,60 @@ function App() {
 			}
 		}));
 	}, []);
-	const handleSectionOrderChange = (0, import_react.useCallback)((sectionOrder) => {
-		setExam((prev) => ({
-			...prev,
-			sectionOrder
-		}));
+	const handleSectionOrderChange = (0, import_react.useCallback)((orderedIds) => {
+		setExam((prev) => {
+			const byId = new Map(prev.sections.map((s) => [s.id, s]));
+			const nextSections = orderedIds.map((id) => byId.get(id)).filter((s) => Boolean(s));
+			return {
+				...prev,
+				sections: nextSections
+			};
+		});
 	}, []);
 	const handleSectionTitleChange = (0, import_react.useCallback)((sectionId, title) => {
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: {
-					...prev.sections[sectionId],
-					title
-				}
-			}
+		updateSectionById(sectionId, (s) => ({
+			...s,
+			title
 		}));
-	}, []);
+	}, [updateSectionById]);
 	const handleSectionLayoutModeChange = (0, import_react.useCallback)((sectionId, layoutMode) => {
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: {
-					...prev.sections[sectionId],
-					layoutMode
-				}
-			}
+		updateSectionById(sectionId, (s) => ({
+			...s,
+			layoutMode
 		}));
-	}, []);
+	}, [updateSectionById]);
 	const handleSectionTargetTotalChange = (0, import_react.useCallback)((sectionId, total) => {
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: updateSectionTargetTotal(prev.sections[sectionId], total)
-			}
-		}));
-	}, []);
+		updateSectionById(sectionId, (s) => updateSectionTargetTotal(s, total));
+	}, [updateSectionById]);
 	const handleEnableAutoScore = (0, import_react.useCallback)((sectionId) => {
+		updateSectionById(sectionId, (s) => enableAutoScore(s));
+	}, [updateSectionById]);
+	const handleDeleteSection = (0, import_react.useCallback)((sectionId) => {
 		setExam((prev) => ({
 			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: enableAutoScore(prev.sections[sectionId])
-			}
+			sections: prev.sections.filter((s) => s.id !== sectionId)
 		}));
 	}, []);
 	const handleAddQuestion = (0, import_react.useCallback)((sectionId) => {
-		const newId = createId(sectionId === "zhToEn" ? "zh" : "en");
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: addQuestionToSection(prev.sections[sectionId], newId, "")
-			}
-		}));
+		const newId = createId("q");
+		updateSectionById(sectionId, (s) => addQuestionToSection(s, newId, ""));
 		setFocusedQuestionId(newId);
-	}, []);
+	}, [updateSectionById]);
 	const handleQuestionTextChange = (0, import_react.useCallback)((sectionId, questionId, text) => {
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: {
-					...prev.sections[sectionId],
-					questions: prev.sections[sectionId].questions.map((q) => q.id === questionId ? {
-						...q,
-						text
-					} : q)
-				}
-			}
+		updateSectionById(sectionId, (s) => ({
+			...s,
+			questions: s.questions.map((q) => q.id === questionId ? {
+				...q,
+				text
+			} : q)
 		}));
-	}, []);
+	}, [updateSectionById]);
 	const handleQuestionScoreChange = (0, import_react.useCallback)((sectionId, questionId, score) => {
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: updateQuestionScore(prev.sections[sectionId], questionId, score)
-			}
-		}));
-	}, []);
+		updateSectionById(sectionId, (s) => updateQuestionScore(s, questionId, score));
+	}, [updateSectionById]);
 	const handleDeleteQuestion = (0, import_react.useCallback)((sectionId, questionId) => {
-		setExam((prev) => ({
-			...prev,
-			sections: {
-				...prev.sections,
-				[sectionId]: deleteQuestionFromSection(prev.sections[sectionId], questionId)
-			}
-		}));
-	}, []);
+		updateSectionById(sectionId, (s) => deleteQuestionFromSection(s, questionId));
+	}, [updateSectionById]);
 	const handleAddBlankBlock = (0, import_react.useCallback)(() => {
 		const id = createId("blank");
 		setExam((prev) => ({
@@ -83362,6 +83946,44 @@ function App() {
 	const handleResetExam = (0, import_react.useCallback)(() => {
 		setExam(createDefaultExam());
 		setExportError(null);
+		setUndoBanner(null);
+	}, []);
+	const handleClearQuestionTexts = (0, import_react.useCallback)(() => {
+		showUndoToast("已清空所有題目文字（保留題型與題數）", exam);
+		setExam((prev) => ({
+			...prev,
+			sections: prev.sections.map((section) => ({
+				...section,
+				questions: section.questions.map((q) => ({
+					...q,
+					text: ""
+				}))
+			}))
+		}));
+	}, [exam, showUndoToast]);
+	const handleClearPage = (0, import_react.useCallback)(() => {
+		showUndoToast("已清空頁面題目區（保留標題列）", exam);
+		setExam((prev) => ({
+			...prev,
+			sections: [],
+			blankSections: []
+		}));
+	}, [exam, showUndoToast]);
+	const handleRestoreHeader = (0, import_react.useCallback)(() => {
+		setExam((prev) => ({
+			...prev,
+			showHeader: true,
+			header: prev.header.infoFields.length > 0 ? prev.header : createDefaultHeader()
+		}));
+	}, []);
+	const handleConfirmAddQuestionType = (0, import_react.useCallback)((type, customTitle, questionCount) => {
+		const newSection = createSectionFromType(type, customTitle, void 0, questionCount);
+		setExam((prev) => ({
+			...prev,
+			sections: [...prev.sections, newSection]
+		}));
+		setIsAddTypeModalOpen(false);
+		if (newSection.questions.length > 0) setFocusedQuestionId(newSection.questions[0].id);
 	}, []);
 	const executeExportAction = (0, import_react.useCallback)(async (action, style) => {
 		setExportError(null);
@@ -83401,9 +84023,13 @@ function App() {
 	}, [exam]);
 	const openExportPrompt = (0, import_react.useCallback)((action) => {
 		setExportError(null);
+		if (!hasZhToEnQuestions) {
+			executeExportAction(action, "underline");
+			return;
+		}
 		setPendingAction(action);
 		setModalStep("choose-style");
-	}, []);
+	}, [hasZhToEnQuestions, executeExportAction]);
 	const handleConfirmStyleModal = (0, import_react.useCallback)(() => {
 		if (!pendingAction) return;
 		if (modalSelectedStyle === "four-line" && fourLinePageCount > 1) {
@@ -83469,8 +84095,8 @@ function App() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TopToolbar, {
 				pageCount,
-				zhCount: exam.sections.zhToEn.questions.length,
-				enCount: exam.sections.enToZh.questions.length,
+				sectionCount: exam.sections.length,
+				totalQuestions,
 				columnsPerRow: exam.columnsPerRow,
 				onColumnsChange: handleColumnsChange,
 				onResetExam: handleResetExam,
@@ -83491,6 +84117,24 @@ function App() {
 					children: "關閉"
 				})]
 			}),
+			undoBanner && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "print:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: undoBanner.label }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: handleUndo,
+						className: "font-semibold text-blue-300 hover:text-blue-200 underline underline-offset-2 cursor-pointer",
+						children: "復原"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setUndoBanner(null),
+						className: "text-slate-400 hover:text-white ml-1 cursor-pointer",
+						children: "關閉"
+					})
+				]
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExamPaperWorkspace, {
 				exam,
 				focusedQuestionId,
@@ -83502,6 +84146,7 @@ function App() {
 				onSectionLayoutModeChange: handleSectionLayoutModeChange,
 				onSectionTargetTotalChange: handleSectionTargetTotalChange,
 				onEnableAutoScore: handleEnableAutoScore,
+				onDeleteSection: handleDeleteSection,
 				onAddQuestion: handleAddQuestion,
 				onQuestionTextChange: handleQuestionTextChange,
 				onQuestionScoreChange: handleQuestionScoreChange,
@@ -83512,6 +84157,20 @@ function App() {
 				zhToEnStyle: activePrintZhStyle,
 				onFourLinePageCountChange: setFourLinePageCount
 			}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RightFloatingPanel, {
+				showHeader: exam.showHeader,
+				hasQuestions: totalQuestions > 0,
+				isBlankPage,
+				onOpenAddTypeModal: () => setIsAddTypeModalOpen(true),
+				onClearQuestionTexts: handleClearQuestionTexts,
+				onClearPage: handleClearPage,
+				onRestoreHeader: handleRestoreHeader
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddQuestionTypeModal, {
+				isOpen: isAddTypeModalOpen,
+				onClose: () => setIsAddTypeModalOpen(false),
+				onConfirm: handleConfirmAddQuestionType
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExportStyleModals, {
 				step: modalStep,
 				actionType: pendingAction,
@@ -83564,6 +84223,20 @@ function App() {
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
       --tw-backdrop-blur: initial;
       --tw-backdrop-brightness: initial;
       --tw-backdrop-contrast: initial;
@@ -83587,19 +84260,23 @@ function App() {
     --color-amber-50: oklch(98.7% .022 95.277);
     --color-amber-200: oklch(92.4% .12 95.746);
     --color-amber-400: oklch(82.8% .189 84.429);
+    --color-amber-600: oklch(66.6% .179 58.318);
     --color-amber-700: oklch(55.5% .163 48.998);
     --color-amber-900: oklch(41.4% .112 45.904);
     --color-blue-50: oklch(97% .014 254.604);
     --color-blue-100: oklch(93.2% .032 255.585);
     --color-blue-200: oklch(88.2% .059 254.128);
+    --color-blue-300: oklch(80.9% .105 251.813);
     --color-blue-400: oklch(70.7% .165 254.624);
     --color-blue-500: oklch(62.3% .214 259.815);
     --color-blue-600: oklch(54.6% .245 262.881);
     --color-blue-700: oklch(48.8% .243 264.376);
     --color-blue-800: oklch(42.4% .199 265.638);
     --color-rose-50: oklch(96.9% .015 12.422);
+    --color-rose-100: oklch(94.1% .03 12.58);
     --color-rose-200: oklch(89.2% .058 10.001);
     --color-rose-600: oklch(58.6% .253 17.585);
+    --color-rose-700: oklch(51.4% .222 16.935);
     --color-rose-800: oklch(45.5% .188 13.697);
     --color-rose-900: oklch(41% .159 10.272);
     --color-slate-50: oklch(98.4% .003 247.858);
@@ -83636,6 +84313,7 @@ function App() {
     --radius-lg: .5rem;
     --radius-xl: .75rem;
     --animate-spin: spin 1s linear infinite;
+    --blur-xs: 4px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
     --default-font-family: var(--font-sans);
@@ -83908,6 +84586,18 @@ function App() {
     pointer-events: none;
   }
 
+  .collapse {
+    visibility: collapse;
+  }
+
+  .invisible {
+    visibility: hidden;
+  }
+
+  .visible {
+    visibility: visible;
+  }
+
   .absolute {
     position: absolute;
   }
@@ -83918,6 +84608,10 @@ function App() {
 
   .relative {
     position: relative;
+  }
+
+  .static {
+    position: static;
   }
 
   .sticky {
@@ -83936,6 +84630,10 @@ function App() {
     top: 0;
   }
 
+  .top-1 {
+    top: var(--spacing);
+  }
+
   .top-1\/2 {
     top: 50%;
   }
@@ -83952,12 +84650,36 @@ function App() {
     right: calc(var(--spacing) * 2);
   }
 
-  .-left-\[46px\] {
-    left: -46px;
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+
+  .bottom-5 {
+    bottom: calc(var(--spacing) * 5);
+  }
+
+  .-left-\[48px\] {
+    left: -48px;
   }
 
   .-left-\[9999px\] {
     left: -9999px;
+  }
+
+  .left-1 {
+    left: var(--spacing);
+  }
+
+  .left-1\/2 {
+    left: 50%;
+  }
+
+  .left-4 {
+    left: calc(var(--spacing) * 4);
   }
 
   .z-10 {
@@ -83972,8 +84694,46 @@ function App() {
     z-index: 30;
   }
 
+  .z-40 {
+    z-index: 40;
+  }
+
   .z-50 {
     z-index: 50;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .container {
+      max-width: 40rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .container {
+      max-width: 48rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .container {
+      max-width: 64rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .container {
+      max-width: 80rem;
+    }
+  }
+
+  @media (min-width: 96rem) {
+    .container {
+      max-width: 96rem;
+    }
   }
 
   .-m-2 {
@@ -84000,6 +84760,10 @@ function App() {
     margin-bottom: calc(var(--spacing) * 2);
   }
 
+  .-ml-1 {
+    margin-left: calc(var(--spacing) * -1);
+  }
+
   .-ml-1\.5 {
     margin-left: calc(var(--spacing) * -1.5);
   }
@@ -84016,8 +84780,16 @@ function App() {
     display: block;
   }
 
+  .contents {
+    display: contents;
+  }
+
   .flex {
     display: flex;
+  }
+
+  .flow-root {
+    display: flow-root;
   }
 
   .grid {
@@ -84038,6 +84810,54 @@ function App() {
 
   .inline-flex {
     display: inline-flex;
+  }
+
+  .inline-grid {
+    display: inline-grid;
+  }
+
+  .inline-table {
+    display: inline-table;
+  }
+
+  .list-item {
+    display: list-item;
+  }
+
+  .table {
+    display: table;
+  }
+
+  .table-caption {
+    display: table-caption;
+  }
+
+  .table-cell {
+    display: table-cell;
+  }
+
+  .table-column {
+    display: table-column;
+  }
+
+  .table-column-group {
+    display: table-column-group;
+  }
+
+  .table-footer-group {
+    display: table-footer-group;
+  }
+
+  .table-header-group {
+    display: table-header-group;
+  }
+
+  .table-row {
+    display: table-row;
+  }
+
+  .table-row-group {
+    display: table-row-group;
   }
 
   .h-2 {
@@ -84072,10 +84892,6 @@ function App() {
     height: 1.15em;
   }
 
-  .h-\[34px\] {
-    height: 34px;
-  }
-
   .h-\[36px\] {
     height: 36px;
   }
@@ -84086,6 +84902,18 @@ function App() {
 
   .h-\[1123px\] {
     height: 1123px;
+  }
+
+  .min-h-\[28px\] {
+    min-height: 28px;
+  }
+
+  .min-h-\[38px\] {
+    min-height: 38px;
+  }
+
+  .min-h-\[42px\] {
+    min-height: 42px;
   }
 
   .min-h-screen {
@@ -84132,16 +84960,16 @@ function App() {
     width: calc(var(--spacing) * 28);
   }
 
-  .w-\[112px\] {
-    width: 112px;
-  }
-
-  .w-\[674px\] {
-    width: 674px;
+  .w-\[658px\] {
+    width: 658px;
   }
 
   .w-\[794px\] {
     width: 794px;
+  }
+
+  .w-auto {
+    width: auto;
   }
 
   .w-full {
@@ -84168,20 +84996,47 @@ function App() {
     min-width: 0;
   }
 
-  .min-w-\[54px\] {
-    min-width: 54px;
+  .min-w-\[46px\] {
+    min-width: 46px;
   }
 
   .min-w-\[60px\] {
     min-width: 60px;
   }
 
+  .min-w-\[120px\] {
+    min-width: 120px;
+  }
+
   .flex-1 {
     flex: 1;
   }
 
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+
   .shrink-0 {
     flex-shrink: 0;
+  }
+
+  .border-collapse {
+    border-collapse: collapse;
+  }
+
+  .-translate-x-1 {
+    --tw-translate-x: calc(var(--spacing) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  .-translate-y-1 {
+    --tw-translate-y: calc(var(--spacing) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
   .-translate-y-1\/2 {
@@ -84191,6 +85046,10 @@ function App() {
 
   .transform {
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+
+  .transform\! {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, ) !important;
   }
 
   .animate-spin {
@@ -84203,6 +85062,18 @@ function App() {
 
   .cursor-pointer {
     cursor: pointer;
+  }
+
+  .resize {
+    resize: both;
+  }
+
+  .columns-2 {
+    columns: 2;
+  }
+
+  .columns-3 {
+    columns: 3;
   }
 
   .grid-cols-1 {
@@ -84229,6 +85100,10 @@ function App() {
     align-items: flex-start;
   }
 
+  .items-stretch {
+    align-items: stretch;
+  }
+
   .justify-between {
     justify-content: space-between;
   }
@@ -84239,6 +85114,10 @@ function App() {
 
   .justify-end {
     justify-content: flex-end;
+  }
+
+  .gap-0 {
+    gap: 0;
   }
 
   .gap-0\.5 {
@@ -84277,6 +85156,22 @@ function App() {
     gap: calc(var(--spacing) * 7);
   }
 
+  .gap-8 {
+    gap: calc(var(--spacing) * 8);
+  }
+
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   :where(.space-y-2 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
@@ -84295,12 +85190,26 @@ function App() {
     margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
   }
 
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   .gap-x-1 {
     column-gap: var(--spacing);
   }
 
+  .gap-x-4 {
+    column-gap: calc(var(--spacing) * 4);
+  }
+
   .gap-x-5 {
     column-gap: calc(var(--spacing) * 5);
+  }
+
+  .gap-y-0 {
+    row-gap: 0;
   }
 
   .gap-y-0\.5 {
@@ -84371,6 +85280,10 @@ function App() {
     border-style: dashed;
   }
 
+  .border-amber-200 {
+    border-color: var(--color-amber-200);
+  }
+
   .border-amber-200\/80 {
     border-color: #fee685cc;
   }
@@ -84401,6 +85314,16 @@ function App() {
 
   .border-rose-200 {
     border-color: var(--color-rose-200);
+  }
+
+  .border-rose-200\/70 {
+    border-color: #ffccd3b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-rose-200\/70 {
+      border-color: color-mix(in oklab, var(--color-rose-200) 70%, transparent);
+    }
   }
 
   .border-slate-100 {
@@ -84527,6 +85450,16 @@ function App() {
     background-color: var(--color-rose-50);
   }
 
+  .bg-rose-50\/70 {
+    background-color: #fff1f2b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-rose-50\/70 {
+      background-color: color-mix(in oklab, var(--color-rose-50) 70%, transparent);
+    }
+  }
+
   .bg-slate-50 {
     background-color: var(--color-slate-50);
   }
@@ -84559,6 +85492,10 @@ function App() {
     }
   }
 
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+
   .bg-slate-900\/45 {
     background-color: #0f172b73;
   }
@@ -84587,6 +85524,20 @@ function App() {
     }
   }
 
+  .bg-white\/95 {
+    background-color: #fffffff2;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/95 {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+
+  .p-0 {
+    padding: 0;
+  }
+
   .p-0\.5 {
     padding: calc(var(--spacing) * .5);
   }
@@ -84595,8 +85546,16 @@ function App() {
     padding: var(--spacing);
   }
 
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+
   .p-2 {
     padding: calc(var(--spacing) * 2);
+  }
+
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
   }
 
   .p-3\.5 {
@@ -84643,8 +85602,12 @@ function App() {
     padding-inline: calc(var(--spacing) * 5);
   }
 
-  .px-\[60px\] {
-    padding-inline: 60px;
+  .px-\[68px\] {
+    padding-inline: 68px;
+  }
+
+  .py-0 {
+    padding-block: 0;
   }
 
   .py-0\.5 {
@@ -84683,16 +85646,36 @@ function App() {
     padding-block: calc(var(--spacing) * 6);
   }
 
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+
   .pt-2 {
     padding-top: calc(var(--spacing) * 2);
   }
 
-  .pt-\[56px\] {
-    padding-top: 56px;
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+
+  .pt-\[72px\] {
+    padding-top: 72px;
+  }
+
+  .pr-0 {
+    padding-right: 0;
   }
 
   .pr-0\.5 {
     padding-right: calc(var(--spacing) * .5);
+  }
+
+  .pb-0 {
+    padding-bottom: 0;
+  }
+
+  .pb-0\.5 {
+    padding-bottom: calc(var(--spacing) * .5);
   }
 
   .pb-1 {
@@ -84711,8 +85694,12 @@ function App() {
     padding-bottom: calc(var(--spacing) * 3);
   }
 
-  .pb-\[52px\] {
-    padding-bottom: 52px;
+  .pb-24 {
+    padding-bottom: calc(var(--spacing) * 24);
+  }
+
+  .pb-\[64px\] {
+    padding-bottom: 64px;
   }
 
   .text-center {
@@ -84827,6 +85814,10 @@ function App() {
     overflow-wrap: break-word;
   }
 
+  .break-all {
+    word-break: break-all;
+  }
+
   .whitespace-nowrap {
     white-space: nowrap;
   }
@@ -84835,12 +85826,20 @@ function App() {
     color: var(--color-amber-400);
   }
 
+  .text-amber-600 {
+    color: var(--color-amber-600);
+  }
+
   .text-amber-700 {
     color: var(--color-amber-700);
   }
 
   .text-amber-900 {
     color: var(--color-amber-900);
+  }
+
+  .text-blue-300 {
+    color: var(--color-blue-300);
   }
 
   .text-blue-600 {
@@ -84857,6 +85856,10 @@ function App() {
 
   .text-rose-600 {
     color: var(--color-rose-600);
+  }
+
+  .text-rose-700 {
+    color: var(--color-rose-700);
   }
 
   .text-rose-800 {
@@ -84895,13 +85898,46 @@ function App() {
     color: var(--color-white);
   }
 
+  .capitalize {
+    text-transform: capitalize;
+  }
+
+  .lowercase {
+    text-transform: lowercase;
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .ordinal {
+    --tw-ordinal: ordinal;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
   }
 
+  .line-through {
+    text-decoration-line: line-through;
+  }
+
+  .overline {
+    text-decoration-line: overline;
+  }
+
   .underline {
     text-decoration-line: underline;
+  }
+
+  .underline-offset-2 {
+    text-underline-offset: 2px;
   }
 
   .antialiased {
@@ -84917,6 +85953,11 @@ function App() {
     opacity: .4;
   }
 
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, #00000040);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -84924,6 +85965,11 @@ function App() {
 
   .shadow-\[0_6px_28px_rgba\(15\,23\,42\,0\.08\)\] {
     --tw-shadow: 0 6px 28px var(--tw-shadow-color, #0f172a14);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_8px_28px_rgba\(15\,23\,42\,0\.12\)\] {
+    --tw-shadow: 0 8px 28px var(--tw-shadow-color, #0f172a1f);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -84960,10 +86006,45 @@ function App() {
     --tw-ring-color: var(--color-blue-500);
   }
 
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .filter\! {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, ) !important;
+  }
+
   .backdrop-blur-\[1px\] {
     --tw-backdrop-blur: blur(1px);
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-filter {
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
 
   .transition-all {
@@ -84990,6 +86071,10 @@ function App() {
   }
 
   @media (hover: hover) {
+    :is(:where(.group):hover .group-hover\:text-blue-700) {
+      color: var(--color-blue-700);
+    }
+
     :is(:where(.group\/field):hover .group-hover\/field\:opacity-100), :is(:where(.group\/q):hover .group-hover\/q\:opacity-100), :is(:where(.group\/sub):hover .group-hover\/sub\:opacity-100) {
       opacity: 1;
     }
@@ -85036,6 +86121,16 @@ function App() {
       background-color: var(--color-rose-50);
     }
 
+    .hover\:bg-rose-100\/80:hover {
+      background-color: #ffe4e6cc;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-rose-100\/80:hover {
+        background-color: color-mix(in oklab, var(--color-rose-100) 80%, transparent);
+      }
+    }
+
     .hover\:bg-slate-50:hover {
       background-color: var(--color-slate-50);
     }
@@ -85062,6 +86157,10 @@ function App() {
       background-color: var(--color-white);
     }
 
+    .hover\:text-blue-200:hover {
+      color: var(--color-blue-200);
+    }
+
     .hover\:text-blue-700:hover {
       color: var(--color-blue-700);
     }
@@ -85084,6 +86183,10 @@ function App() {
 
     .hover\:text-slate-900:hover {
       color: var(--color-slate-900);
+    }
+
+    .hover\:text-white:hover {
+      color: var(--color-white);
     }
 
     .hover\:ring-1:hover {
@@ -85117,17 +86220,33 @@ function App() {
     cursor: grabbing;
   }
 
+  .disabled\:pointer-events-none:disabled {
+    pointer-events: none;
+  }
+
+  .disabled\:opacity-45:disabled {
+    opacity: .45;
+  }
+
   .disabled\:opacity-60:disabled {
     opacity: .6;
   }
 
   @media (min-width: 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+
     .sm\:inline-flex {
       display: inline-flex;
     }
 
     .sm\:w-36 {
       width: calc(var(--spacing) * 36);
+    }
+
+    .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .sm\:gap-8 {
@@ -85150,6 +86269,41 @@ function App() {
 
     .lg\:hidden {
       display: none;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .xl\:top-1\/2 {
+      top: 50%;
+    }
+
+    .xl\:bottom-auto {
+      bottom: auto;
+    }
+
+    .xl\:left-5 {
+      left: calc(var(--spacing) * 5);
+    }
+
+    .xl\:block {
+      display: block;
+    }
+
+    .xl\:w-\[140px\] {
+      width: 140px;
+    }
+
+    .xl\:-translate-y-1\/2 {
+      --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+
+    .xl\:flex-col {
+      flex-direction: column;
+    }
+
+    .xl\:justify-start {
+      justify-content: flex-start;
     }
   }
 
@@ -85420,6 +86574,78 @@ input[type="number"] {
   syntax: "*";
   inherits: false;
   initial-value: 0 0 #0000;
+}
+
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-blur {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-invert {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false
 }
 
 @property --tw-backdrop-blur {
